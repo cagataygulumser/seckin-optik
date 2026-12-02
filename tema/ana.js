@@ -9,12 +9,12 @@
 
   /* Seriler: ana sayfadaki kutular ve liste sayfasındaki ?aile= süzgeci */
   var AILELER = [
-    { k: "wayfarer", ad: "Wayfarer", alt: "Klasik, Mega ve Reverse", t: function (u) { return u.aile === "wayfarer"; } },
-    { k: "clubmaster", ad: "Clubmaster", alt: "Klasik ve Mega", t: function (u) { return u.aile === "clubmaster"; } },
-    { k: "aviator", ad: "Aviator ve pilot", alt: "Damla camlı metal çerçeveler", t: function (u) { return u.marka === "Ray-Ban" && u.sekil === "pilot"; } },
-    { k: "round", ad: "Round ve Hexagonal", alt: "Yuvarlak hatlı Ray-Ban'ler", t: function (u) { return u.marka === "Ray-Ban" && u.sekil === "yuvarlak"; } },
-    { k: "ferrari", ad: "Scuderia Ferrari", alt: "Ray-Ban Ferrari koleksiyonu", t: function (u) { return u.aile === "ferrari"; } },
-    { k: "cateye", ad: "Vogue cat eye", alt: "Kedi gözü ve kelebek formlar", t: function (u) { return u.marka === "Vogue" && u.sekil === "cat-eye"; } }
+    { k: "wayfarer", g: "RB2140", ad: "Wayfarer", alt: "Klasik, Mega ve Reverse", t: function (u) { return u.aile === "wayfarer"; } },
+    { k: "clubmaster", g: "RB3016", ad: "Clubmaster", alt: "Klasik ve Mega", t: function (u) { return u.aile === "clubmaster"; } },
+    { k: "aviator", g: "RB3025", ad: "Aviator ve pilot", alt: "Damla camlı metal çerçeveler", t: function (u) { return u.marka === "Ray-Ban" && u.sekil === "pilot"; } },
+    { k: "round", g: "RB3447", ad: "Round", alt: "Round, Hexagonal ve Jack", t: function (u) { return u.marka === "Ray-Ban" && u.sekil === "yuvarlak"; } },
+    { k: "ferrari", g: "RB3794M", ad: "Scuderia Ferrari", alt: "Ray-Ban Ferrari koleksiyonu", t: function (u) { return u.aile === "ferrari"; } },
+    { k: "cateye", g: "VO5623S", ad: "Vogue cat eye", alt: "Kedi gözü ve kelebek formlar", t: function (u) { return u.marka === "Vogue" && u.sekil === "cat-eye"; } }
   ];
   var BUTCE = [
     { k: "0-5000", ad: "₺5.000 altı" },
@@ -132,7 +132,8 @@
     /* 4) seriler */
     var seriHtml = AILELER.map(function (a) {
       var l = urunler.filter(a.t); if (!l.length) return "";
-      return "<a class='seri-kart' href='" + TUM + "?aile=" + a.k + "'><span class='seri-gorsel'><img alt='' loading='lazy' src='" + esc(l[0].resimler[0]) + "'/></span><b>" + esc(a.ad) + "</b><small>" + esc(a.alt) + "</small><em>" + l.length + " model</em></a>";
+      var g = l.filter(function (u) { return u.kod === a.g; })[0] || l[0];
+      return "<a class='seri-kart' href='" + TUM + "?aile=" + a.k + "'><span class='seri-gorsel'><img alt='' loading='lazy' src='" + esc(g.resimler[0]) + "'/></span><b>" + esc(a.ad) + "</b><small>" + esc(a.alt) + "</small><em>" + l.length + " model</em></a>";
     }).join("");
     if (seriHtml) {
       var s1 = bolum("so-seriler", bas("Seriler", "İkon modeller", TUM, "Tüm gözlükler") + "<div class='seriler'>" + seriHtml + "</div>");
@@ -143,7 +144,7 @@
     var butceHtml = BUTCE.map(function (b) {
       var l = urunler.filter(function (u) { return fiyatta(u, b.k); }); if (!l.length) return "";
       var enAz = Math.min.apply(null, l.map(function (u) { return u.fiyat; }));
-      return "<a class='butce-kart' href='" + TUM + "?fiyat=" + b.k + "'><b>" + b.ad + "</b><span>" + l.length + " model · " + tl(enAz) + "'den başlayan</span></a>";
+      return "<a class='butce-kart' href='" + TUM + "?fiyat=" + b.k + "'><b>" + b.ad + "</b><span>" + l.length + " model · en düşük " + tl(enAz) + "</span></a>";
     }).join("");
     var s2 = bolum("so-butce", bas("Bütçe", "Bütçenize göre seçin") + "<div class='butceler'>" + butceHtml + "</div>");
     s2.style.paddingTop = "0";
@@ -158,7 +159,12 @@
       var s = bolum("so-raf", bas(ust, h, link, linkYazi) + "<div class='raf'>" + liste.slice(0, 10).map(rafKart).join("") + "</div>");
       s.style.paddingTop = "0"; return s;
     }
-    var yeniler = urunler.slice().sort(function (a, b) { return new Date(b.tarih) - new Date(a.tarih); });
+    var tarihli = urunler.slice().sort(function (a, b) { return new Date(b.tarih) - new Date(a.tarih); });
+    /* markalar sırayla gelsin: tek markanın rafı doldurmasını önler */
+    var gruplar = {}, sirali = []; tarihli.forEach(function (u) { (gruplar[u.marka] = gruplar[u.marka] || []).push(u); });
+    var adlar = Object.keys(gruplar).sort(function (a, b) { return gruplar[b].length - gruplar[a].length; });
+    for (var gi = 0; sirali.length < tarihli.length && gi < 200; gi++) adlar.forEach(function (m) { if (gruplar[m][gi]) sirali.push(gruplar[m][gi]); });
+    var yeniler = sirali;
     var ucuz = urunler.slice().sort(function (a, b) { return a.fiyat - b.fiyat; });
     var raflar = [
       raf("Yeni", "Yeni gelenler", yeniler, TUM, "Tümünü gör"),
