@@ -217,7 +217,10 @@ function listeKur(hepsi){
   var mlist=Object.keys(markalar).sort(function(a,b){return a.localeCompare(b,"tr")});
   var ms=$("#marka-sec");
   mlist.forEach(function(mk){var o=document.createElement("option");o.value=mk;o.textContent=mk+" ("+markalar[mk]+")";ms.appendChild(o)});
-  if(D.marka){var var_=mlist.filter(function(x){return norm(x)===norm(D.marka)})[0];if(var_){D.marka=var_;ms.value=var_}}
+  if(D.marka){var var_=mlist.filter(function(x){return norm(x)===norm(D.marka)})[0];if(var_){D.marka=var_;ms.value=var_}
+    else{/* marka olmayan etiket (ör. Güneş Gözlüğü): tüm koleksiyon */
+      var etAd=D.marka;D.marka="";
+      if(!B.classList.contains("v-ana")&&!D.q&&D.kat==="tumu"){lu.textContent="Koleksiyon";lb.textContent=/^güneş gözlüğü$/i.test(etAd.toLocaleLowerCase("tr-TR"))?"Güneş gözlükleri":etAd}}}
   var mk=$("#markalar");
   if(mk)mk.innerHTML=mlist.map(function(x){return "<a href='/search/label/"+encodeURIComponent(x)+"'>"+esc(x)+"</a>"}).join("");
   /* kategori sayıları */
