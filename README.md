@@ -35,6 +35,7 @@ Her ürün bir Blogger yazısıdır. Yazının HTML görünümüne şunu koy:
 <p>Ürün açıklaması…</p>
 ```
 
+- Ek açılar: yazıda tek görsel (`AD-1.jpg`) varsa ve `img/urunler/AD-2.jpg`, `-3.jpg`, `-4.jpg` depodaysa, ürün adı `tema/seckin.js` içindeki `EK_ACI` listesine eklenince galeride kendiliğinden görünür.
 - `data-tur`: `gunes` veya `optik`
 - `data-cinsiyet`: Kadın, Erkek, Unisex, Çocuk
 - `data-stok`: `var` veya `yok`
