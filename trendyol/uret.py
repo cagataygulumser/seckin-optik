@@ -18,7 +18,7 @@ h1{{font-weight:800;letter-spacing:-.03em;line-height:1.04}}
 """
 def sayfa(ad,w,h,govde,sinif=""):
     open(ad+".html","w").write(f"<!doctype html><meta charset=utf-8><style>{CSS}</style><body class='{sinif}'>{govde}</body>")
-    subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars",f"--window-size={w},{h}","--force-device-scale-factor=2","--virtual-time-budget=3000",f"--screenshot=cikti-{ad}.png","file://"+os.path.abspath(ad+".html")],capture_output=True)
+    subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars",f"--window-size={w},{h}","--force-device-scale-factor=4","--virtual-time-budget=3000",f"--screenshot=cikti-{ad}.png","file://"+os.path.abspath(ad+".html")],capture_output=True)
 isaret=open("seckin-optik-isaret.svg").read().replace("#02122C","#fff").replace("#004EA9","#8DB8FF")
 def su(stil): return f"<div style='position:absolute;opacity:.07;{stil}'>{isaret.replace("width='296' height='144'","width='100%' height='100%'")}</div>"
 B=(610,300)
