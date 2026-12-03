@@ -25,7 +25,7 @@ def alt(i,koyu=False): return f"<footer><img src='{LOGOB if koyu else LOGO}'/><s
 def model(i,m):
     p=sec[m[0]]
     return f"""<section class='s acik' id='s{i}'><div class='ust'><span class='no'>{i-1:02d}</span><span class='cizgi'></span><span class='kat'>RAY-BAN İKONLARI</span></div>
-<div class='kart'><img src='{kirp(p['img'])}'/><span class='etiket'>{m[3]}</span><span class='fiyat'>{tl(p['fiyat'])}</span></div>
+<div class='kart'><img src='{kirp(p['img'])}'/><span class='etiket'>{m[3]}</span><span class='fiyat'>Fiyatı sitemizde</span></div>
 <h2>{m[1]} <small>{m[2]}</small></h2><p class='metin'>{m[4]}</p>
 <div class='yakisir'><span>KİME YAKIŞIR</span>{m[5]}</div>{alt(i)}</section>"""
 kapak=[kirp(sec[k]['img']) for k in ('RB 3025 9001A5 55','RB 2140 901 50','RB 3447 001/3M 50')]
@@ -45,7 +45,7 @@ footer img{{height:46px}}
 .kart{{height:540px;border-radius:44px;background:#F4F6FA;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}}
 .kart img{{width:84%;height:74%;mix-blend-mode:multiply;object-fit:contain;margin-top:30px}}
 .etiket{{position:absolute;left:28px;top:28px;background:#02122C;color:#fff;font-weight:800;font-size:24px;letter-spacing:.06em;padding:14px 24px;border-radius:999px}}
-.fiyat{{position:absolute;right:28px;top:28px;background:#004EA9;color:#fff;font-weight:800;font-size:34px;padding:12px 26px;border-radius:999px;letter-spacing:-.01em}}
+.fiyat{{position:absolute;right:28px;top:28px;background:#004EA9;color:#fff;font-weight:800;font-size:24px;padding:14px 24px;border-radius:999px;letter-spacing:.02em}}
 h2{{font-weight:800;font-size:92px;line-height:1;letter-spacing:-.035em;margin:44px 0 20px;display:flex;align-items:baseline;gap:22px}}
 h2 small{{font-weight:700;font-size:30px;letter-spacing:.06em;color:#004EA9}}
 .metin{{font-weight:500;font-size:34px;line-height:1.4;color:#3A4354}}
