@@ -121,7 +121,7 @@
 
     /* 3) markalar: model sayısıyla */
     var mk = $("#markalar");
-    if (mk) {
+    if (mk && !mk.hasAttribute("data-mk")) {
       var say = {}; L.urunler.forEach(function (u) { if (u.marka) say[u.marka] = (say[u.marka] || 0) + 1; });
       mk.innerHTML = Object.keys(say).sort(function (a, b) { return say[b] - say[a] || a.localeCompare(b, "tr"); }).map(function (x) { return "<a href='/search/label/" + encodeURIComponent(x) + "'>" + esc(x) + " <small>" + say[x] + "</small></a>"; }).join("");
     }

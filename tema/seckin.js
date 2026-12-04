@@ -222,7 +222,7 @@ function listeKur(hepsi){
       var etAd=D.marka;D.marka="";
       if(!B.classList.contains("v-ana")&&!D.q&&D.kat==="tumu"){lu.textContent="Koleksiyon";lb.textContent=/^güneş gözlüğü$/i.test(etAd.toLocaleLowerCase("tr-TR"))?"Güneş gözlükleri":etAd}}}
   var mk=$("#markalar");
-  if(mk)mk.innerHTML=mlist.map(function(x){return "<a href='/search/label/"+encodeURIComponent(x)+"'>"+esc(x)+"</a>"}).join("");
+  if(mk&&!mk.hasAttribute("data-mk"))mk.innerHTML=mlist.map(function(x){return "<a href='/search/label/"+encodeURIComponent(x)+"'>"+esc(x)+"</a>"}).join("");
   /* kategori sayıları */
   $$("[data-say]").forEach(function(p){var k=p.getAttribute("data-say");var n=urunler.filter(function(u){return katlari(u).indexOf(k)>-1}).length;if(n)p.textContent=n+" model"});
   /* hero */

@@ -4,7 +4,7 @@
   var S = {
     /* üst bant, menü */
     "Tüm ürünler": "All products", "%100 orijinal ve faturalı": "100% authentic, with invoice", "· Aynı gün": "· Same-day", "ücretsiz kargo": "free shipping", "· PayTR ile güvenli ödeme": "· Secure payment with PayTR",
-    "Kadın": "Women", "Erkek": "Men", "Unisex": "Unisex", "Çocuk": "Kids", "Mağaza": "Store", "Ara": "Search", "Favorilerim": "My favourites", "Favoriler": "Favourites", "Sepetim": "My cart", "Sepet": "Cart", "Menü": "Menu", "Dil": "Language", "Kapat": "Close",
+    "Kadın": "Women", "Erkek": "Men", "Unisex": "Unisex", "Çocuk": "Kids", "Mağaza": "Store", "Markalar": "Brands", "Ara": "Search", "Favorilerim": "My favourites", "Favoriler": "Favourites", "Sepetim": "My cart", "Sepet": "Cart", "Menü": "Menu", "Dil": "Language", "Kapat": "Close",
     "WhatsApp ile yazın": "Message us on WhatsApp", "WhatsApp'tan yazın": "Message us on WhatsApp", "WhatsApp'tan sor": "Ask on WhatsApp", "WhatsApp'tan": "On WhatsApp",
     /* ana sayfa */
     "Çanakkale · Seçkin Optik": "Çanakkale · Seçkin Optik", "Gözlükte": "Eyewear that is", "orijinal": "authentic", "ve seçkin olanı.": "and hand-picked.",
