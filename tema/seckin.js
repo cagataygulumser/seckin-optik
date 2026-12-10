@@ -23,7 +23,8 @@ function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAl
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function tl(n){if(!isFinite(n))return"";return new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)}
 function sayi(v){if(v==null||v==="")return NaN;v=String(v).trim();if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,"").replace(",",".");return parseFloat(v.replace(/[^\d.]/g,""))}
-function kucult(src,n){if(!src)return src;if(/blogger\.googleusercontent|bp\.blogspot/.test(src)){return src.replace(/\/s\d+(-[a-z]+)?\//,"/s"+n+"/").replace(/=s\d+(-[a-z]+)?$/,"=s"+n).replace(/\/w\d+-h\d+(-[a-z]+)?\//,"/s"+n+"/")}return src}
+document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\/img\/urunler\/k\/[^\/]+\.webp$/.test(i.src)&&!i.dataset.kg){i.dataset.kg=1;i.src=i.src.replace(/\/k\/([^\/]+)\.webp$/,'/$1.jpg')}},true);
+function kucult(src,n){if(!src)return src;var km=/^(.*\/seckin-optik(?:@[^\/]+)?\/img\/urunler\/)([^\/?]+)\.(?:jpg|png)$/.exec(src);if(km&&n&&n<=600)return km[1]+"k/"+km[2]+".webp";if(/blogger\.googleusercontent|bp\.blogspot/.test(src)){return src.replace(/\/s\d+(-[a-z]+)?\//,"/s"+n+"/").replace(/=s\d+(-[a-z]+)?$/,"=s"+n).replace(/\/w\d+-h\d+(-[a-z]+)?\//,"/s"+n+"/")}return src}
 function norm(s){return String(s||"").toLocaleLowerCase("tr-TR").replace(/ı/g,"i").replace(/[ğ]/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g,"")}
 function waLink(metin){return "https://wa.me/"+AYAR.whatsapp+"?text="+encodeURIComponent(metin)}
 
