@@ -57,7 +57,7 @@ var EK_ACI=["ray-ban-rb0840s-1406-b1","ray-ban-rb0840s-901-31","ray-ban-rb0840s-
 function cozumle(html){
   var doc=new DOMParser().parseFromString("<div id='k'>"+(html||"")+"</div>","text/html");
   var k=doc.getElementById("k"); var u=k.querySelector(".so-urun");
-  var resimler=$$("img",k).map(function(i){return i.getAttribute("src")}).filter(Boolean);
+  var resimler=$$("img",k).map(function(i){return i.getAttribute("src")}).filter(Boolean).map(function(r){var m=/\/seckin-optik@[^\/]+\/img\/urunler\/(.+)$/.exec(r);return m?EK_KOK+m[1]:r});
   /* Ek açılar: yazıda tek görsel varsa ve img/urunler/AD-2..4.jpg depoda duruyorsa galeriye eklenir */
   if(resimler.length===1){var em=/\/img\/urunler\/([a-z0-9-]+)-1\.jpg$/.exec(resimler[0]);
     if(em){var ea=EK_ACI.indexOf(em[1])>=0?4:EK_ACI.indexOf(em[1]+":3")>=0?3:EK_ACI.indexOf(em[1]+":2")>=0?2:0;for(var n=2;n<=ea;n++)resimler.push(EK_KOK+em[1]+"-"+n+".jpg")}}
