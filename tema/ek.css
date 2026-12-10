@@ -198,3 +198,37 @@ body.rehber-liste #urunler.rehber{margin-top:8px}
 @media (max-width:860px){body.v-tekil.urun-var .so-ast-dugme{bottom:160px}}
 body.so-tam .so-ast-dugme,html.pd-fs-on .so-ast-dugme{display:none!important}
 .so-en-not{background:var(--mavi-acik);border-radius:var(--r-md);padding:12px 16px;font-size:14.5px;margin:0 0 22px}
+
+/* ---------- Luxottica yetkili satıcı rozeti ---------- */
+.lx-rozet{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:14px 16px;border:1px solid #cfe0f5;border-radius:var(--r-md,14px);background:linear-gradient(135deg,#f3f8ff,#fff);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.lx-rozet:hover,.lx-rozet:focus-visible{border-color:var(--mavi,#004EA9);box-shadow:0 8px 24px -12px rgba(0,78,169,.45);outline:none}
+.lx-muhur{flex:none;width:44px;height:44px;border-radius:50%;background:var(--mavi,#004EA9);color:#fff;display:flex;align-items:center;justify-content:center}
+.lx-muhur svg{width:26px;height:26px}
+.lx-metin{flex:1;min-width:0;font:700 15px/1.3 var(--font);color:var(--lacivert,#0B1B3A)}
+.lx-metin small{display:block;margin-top:3px;font-weight:500;font-size:13px;color:var(--ikincil,#55627a)}
+.lx-ok{flex:none;font:700 13px/1 var(--font);color:var(--mavi,#004EA9);white-space:nowrap}
+.lx-onizle{position:absolute;left:50%;bottom:calc(100% + 12px);width:300px;transform:translate(-50%,6px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;background:#fff;border-radius:14px;box-shadow:0 18px 40px -12px rgba(11,27,58,.35);padding:8px;z-index:20}
+.lx-onizle-g{display:block;position:relative;width:284px;height:122px;border-radius:9px;background-repeat:no-repeat;background-color:#fff;overflow:hidden}
+.lx-onizle-g{background-size:auto}
+.lx-onizle-g i{position:absolute;left:8px;right:8px;top:50%;height:30px;transform:translateY(-50%);border:2px solid var(--mavi,#004EA9);border-radius:6px;box-shadow:0 0 0 9999px rgba(255,255,255,.35)}
+.lx-onizle-a{display:block;padding:8px 4px 2px;font:600 12px/1.2 var(--font);color:var(--ikincil,#55627a);text-align:center}
+@media (hover:hover){.lx-rozet:hover .lx-onizle{opacity:1;transform:translate(-50%,0)}}
+.lx-modal{position:fixed;inset:0;z-index:1000;background:rgba(11,27,58,.62);display:flex;align-items:center;justify-content:center;padding:20px;animation:lxFade .2s}
+@keyframes lxFade{from{opacity:0}}
+.lx-kutu{background:#fff;border-radius:20px;width:min(980px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.lx-ust{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--cizgi,#e6ebf2)}
+.lx-ust b{display:block;font:800 17px/1.2 var(--font);color:var(--lacivert,#0B1B3A)}
+.lx-ust small{display:block;margin-top:3px;font:500 13px/1.3 var(--font);color:var(--ikincil,#55627a)}
+.lx-ust>div{flex:1}
+.lx-kapat{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#f1f4f9;font-size:24px;line-height:1;color:var(--lacivert,#0B1B3A);cursor:pointer}
+.lx-belge{overflow:auto;background:#eef2f7;padding:14px;flex:1;min-height:0}
+.lx-sayfa{position:relative;margin:0 auto;max-width:940px}
+.lx-sayfa img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 4px 18px rgba(11,27,58,.12)}
+.lx-isaret{position:absolute;border:3px solid var(--mavi,#004EA9);border-radius:8px;background:rgba(0,120,255,.07);pointer-events:none}
+.lx-isaret.nabiz{animation:lxNabiz 1.4s ease-out 2}
+@keyframes lxNabiz{0%{box-shadow:0 0 0 0 rgba(0,78,169,.55)}100%{box-shadow:0 0 0 16px rgba(0,78,169,0)}}
+.lx-markalar{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 4px}
+.lx-markalar button{border:1px solid var(--cizgi,#e6ebf2);background:#fff;border-radius:999px;padding:6px 11px;font:600 12.5px/1 var(--font);color:var(--lacivert,#0B1B3A);cursor:pointer}
+.lx-markalar button.aktif{background:var(--mavi,#004EA9);border-color:var(--mavi,#004EA9);color:#fff}
+.lx-not{margin:0;padding:8px 18px 16px;font:500 12.5px/1.45 var(--font);color:var(--ikincil,#55627a)}
+@media (max-width:640px){.lx-ok{display:none}.lx-modal{padding:0}.lx-kutu{border-radius:0;max-height:100vh;height:100%}.lx-belge{padding:8px}.lx-sayfa{width:180%;max-width:none}}

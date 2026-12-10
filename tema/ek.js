@@ -560,3 +560,72 @@
   if (QS.get("k") === "vitrin") olay("vitrin_qr_okutma", { sayfa: location.pathname });
   SO.asistan = asistanAc; SO.deneme = denemeAc; SO.fav = { liste: function () { return FAV.slice(); }, degis: favDegis };
 })();
+
+/* ---------- Luxottica yetkili satıcı belgesi: ürün sayfasında "Bu gözlük orijinal mi?" ---------- */
+(function () {
+  "use strict";
+  var KOK = "https://cagataygulumser.github.io/seckin-optik/img/belge/";
+  var BELGE = KOK + "luxottica-yetki-belgesi.jpg", ORAN = 1986 / 1405;
+  /* belgedeki satırlar: [sayfa yarısı (0 sol, 1 sağ), satırın dikey merkezi %] */
+  var LUX = [["Ray-Ban", 0, 27.75], ["Vogue", 0, 32.7], ["Dolce&Gabbana", 0, 38.15], ["Burberry", 0, 42.1], ["Emporio Armani", 0, 46.3], ["Prada", 0, 50.6],
+    ["Prada Linea Rossa", 0, 54.1], ["Miu Miu", 0, 59.1], ["Armani Exchange", 0, 63.8], ["Versace", 0, 68.9], ["Ferrari", 0, 73.4], ["Giorgio Armani", 0, 78],
+    ["Jimmy Choo", 0, 82.35], ["Michael Kors", 0, 86.6], ["Oakley", 1, 15.9], ["Persol", 1, 21.95], ["Swarovski", 1, 28.15], ["Tiffany & Co.", 1, 33.65]];
+  var X = [[2.5, 34], [54.5, 84]];
+  var EN = false; try { EN = JSON.parse(localStorage.getItem("so_dil") || '"tr"') === "en"; } catch (e) {}
+  function t(tr, en) { return EN ? en : tr; }
+  function n(s) { var d = document.createElement("textarea"); d.innerHTML = s || ""; return d.value.toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function bul(marka) { var k = n(marka); for (var i = 0; i < LUX.length; i++) if (n(LUX[i][0]) === k) return LUX[i]; return null; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var MUHUR = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.8l2.1 1.6 2.6-.2.9 2.5 2.3 1.2-.4 2.6 1.4 2.2-1.9 1.8-.1 2.6-2.6.5-1.4 2.2-2.5-.8-2.4 1.1-1.8-1.9-2.6-.4-.5-2.6-2.1-1.6 1.1-2.4-.6-2.5 2.3-1.3.8-2.5 2.6.2z'/><path d='M8.6 12.2l2.3 2.3 4.5-4.7'/></svg>";
+
+  function kutuStil(r) { var x = X[r[1]]; return "left:" + x[0] + "%;width:" + (x[1] - x[0]) + "%;top:" + (r[2] - 2.3) + "%;height:4.6%"; }
+  function onizleStil(r, w, h) { /* belgeden satırın çevresini büyütüp göster */
+    var bw = w * 2.6, bh = bw / ORAN, x = X[r[1]], cx = (x[0] + x[1]) / 200, cy = r[2] / 100;
+    return "background-image:url(" + BELGE + ");background-size:" + bw + "px " + bh + "px;background-position:" + (w / 2 - cx * bw) + "px " + (h / 2 - cy * bh) + "px";
+  }
+
+  function modalAc(r) {
+    var m = document.createElement("div"); m.className = "lx-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = "<div class='lx-kutu'><div class='lx-ust'><span class='lx-muhur'>" + MUHUR + "</span><div><b>" + t("Luxottica yetkili satıcı belgesi", "Luxottica authorised retailer letter") + "</b><small>" +
+      t("04.12.2026 tarihli · 31 Aralık 2027'ye kadar geçerli · 18 marka", "Dated 04.12.2026 · valid until 31 December 2027 · 18 brands") + "</small></div><button class='lx-kapat' type='button' aria-label='" + t("Kapat", "Close") + "'>×</button></div>" +
+      "<div class='lx-belge'><div class='lx-sayfa'><img alt='" + t("Luxottica yetkili satıcı belgesi", "Luxottica authorised retailer letter") + "' src='" + BELGE + "'/><span class='lx-isaret'></span></div></div>" +
+      "<div class='lx-markalar'>" + LUX.map(function (x, i) { return "<button type='button' data-i='" + i + "'" + (x === r ? " class='aktif'" : "") + ">" + esc(x[0]) + "</button>"; }).join("") + "</div>" +
+      "<p class='lx-not'>" + t("Belge, Luxottica Gözlük Endüstri ve Ticaret A.Ş. tarafından Seçkin Optik'in Demircioğlu Cad. No:37/A Çanakkale adresindeki mağazası için düzenlenmiştir. Tüm ürünlerimiz faturalı ve orijinal kılıfıyla gönderilir.", "Issued by Luxottica Gözlük Endüstri ve Ticaret A.Ş. for Seçkin Optik's store at Demircioğlu Cad. No:37/A, Çanakkale. Every item ships with an invoice and its original case.") + "</p></div>";
+    document.body.appendChild(m); document.documentElement.style.overflow = "hidden";
+    var is = m.querySelector(".lx-isaret"), bel = m.querySelector(".lx-belge");
+    function isaretle(x) {
+      if (!x) { is.style.display = "none"; return; }
+      is.style.display = ""; is.setAttribute("style", kutuStil(x)); is.classList.remove("nabiz"); void is.offsetWidth; is.classList.add("nabiz");
+      var img = m.querySelector(".lx-sayfa img"); var y = img.offsetHeight * x[2] / 100 - bel.clientHeight / 2;
+      bel.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      [].forEach.call(m.querySelectorAll(".lx-markalar button"), function (b) { b.classList.toggle("aktif", LUX[+b.getAttribute("data-i")] === x); });
+    }
+    var img = m.querySelector(".lx-sayfa img"); if (img.complete) isaretle(r); else img.addEventListener("load", function () { isaretle(r); });
+    function kapat() { m.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", tus); }
+    function tus(e) { if (e.key === "Escape") kapat(); }
+    document.addEventListener("keydown", tus);
+    m.addEventListener("click", function (e) {
+      if (e.target === m || e.target.closest(".lx-kapat")) return kapat();
+      var b = e.target.closest(".lx-markalar button"); if (b) isaretle(LUX[+b.getAttribute("data-i")]);
+    });
+    try { if (window.gtag) gtag("event", "orijinallik_belgesi", { marka: r ? r[0] : "" }); } catch (e) {}
+  }
+
+  function kur() {
+    var u = window.SO_URUN; if (!u || document.querySelector(".lx-rozet")) return;
+    var r = bul(u.marka); if (!r) return;
+    var yer = document.querySelector(".vaatler") || document.querySelector(".urun-btnler"); if (!yer) return;
+    var d = document.createElement("div"); d.className = "lx-rozet"; d.setAttribute("role", "button"); d.tabIndex = 0;
+    d.innerHTML = "<span class='lx-muhur'>" + MUHUR + "</span><span class='lx-metin'><b>" + t("Bu gözlük orijinal mi?", "Is this pair authentic?") + "</b><small>" +
+      t("Evet. Seçkin Optik, " + esc(r[0]) + " için Luxottica yetkili satıcısıdır.", "Yes. Seçkin Optik is a Luxottica authorised retailer for " + esc(r[0]) + ".") + "</small></span>" +
+      "<span class='lx-ok'>" + t("Belgeyi gör", "See the letter") + " →</span>" +
+      "<span class='lx-onizle' aria-hidden='true'><span class='lx-onizle-g' style='" + onizleStil(r, 300, 130) + "'><i></i></span><span class='lx-onizle-a'>" + t("Belgede " + esc(r[0]) + " satırı", esc(r[0]) + " on the letter") + "</span></span>";
+    yer.parentNode.insertBefore(d, yer);
+    d.addEventListener("click", function () { modalAc(r); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); modalAc(r); } });
+    new Image().src = BELGE; /* önizleme için ön yükleme */
+    if (/[?&#]belge/.test(location.search + location.hash)) modalAc(r);
+  }
+  document.addEventListener("so:urun", kur); if (window.SO_URUN) kur();
+  window.SO_BELGE = { ac: function (marka) { modalAc(bul(marka) || null); } };
+})();
