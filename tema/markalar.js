@@ -68,11 +68,7 @@
     "Gigi Studios": { ulke: ["İspanya", "Spain"], yil: 1962, renk: "#F5EFE7", vurgu: "#9A4A1F", vitrin: [],
       kisa: ["Barselona tasarımı", "Designed in Barcelona"],
       metin: ["Barselona'da bir aile atölyesinden doğan, el işçiliği ve cesur formlarıyla öne çıkan tasarım markası.",
-              "A design-led brand born from a family workshop in Barcelona, known for craftsmanship and bold shapes."] },
-    "Atos Lombardini": { ulke: ["İtalya", "Italy"], yil: 0, renk: "#EEF2EC", vurgu: "#3F5F3A", vitrin: [],
-      kisa: ["İtalyan moda evi", "Italian fashion house"],
-      metin: ["Bologna merkezli İtalyan moda evinin şık ve rahat aksesuar çizgisi.",
-              "The accessories line of the Bologna-based Italian fashion house."] }
+              "A design-led brand born from a family workshop in Barcelona, known for craftsmanship and bold shapes."] }
   };
   var SEKIL = { pilot: ["Pilot", "Aviator"], "cat-eye": ["Cat eye", "Cat eye"], kare: ["Kare", "Square"], koseli: ["Köşeli", "Rectangle"], yuvarlak: ["Yuvarlak", "Round"], oval: ["Oval", "Oval"], clubmaster: ["Clubmaster", "Clubmaster"] };
   var OK = "<svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>";
