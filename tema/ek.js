@@ -539,7 +539,7 @@
   function dilKur() {
     if ($("#so-dil")) return;
     var dil = oku("so_dil", "tr"), arac = $(".ust-arac");
-    var h = "<span class='so-dil' id='so-dil' role='group' aria-label='Dil'><button data-dil='tr' type='button'>TR</button><i>|</i><button data-dil='en' type='button'>EN</button></span>";
+    var h = "<span class='so-dil' id='so-dil' role='group' aria-label='Dil'><button data-dil='tr' type='button' title='Türkçe'><svg class='bayrak' viewBox='0 0 30 20' aria-hidden='true'><rect width='30' height='20' fill='#E30A17'/><circle cx='11' cy='10' r='5' fill='#fff'/><circle cx='12.25' cy='10' r='4' fill='#E30A17'/><path fill='#fff' d='M14.3 10l3.45-1.12-2.13 2.94V8.18l2.13 2.94z'/></svg><span>TR</span></button><button data-dil='en' type='button' title='English'><svg class='bayrak' viewBox='0 0 60 40' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><rect width='60' height='40' fill='#012169'/><path d='M0 0l60 40M60 0L0 40' stroke='#fff' stroke-width='8'/><path d='M0 0l60 40M60 0L0 40' stroke='#C8102E' stroke-width='3'/><path d='M30 0v40M0 20h60' stroke='#fff' stroke-width='12'/><path d='M30 0v40M0 20h60' stroke='#C8102E' stroke-width='7'/></svg><span>EN</span></button></span>";
     if (arac) arac.insertBefore(el(h), arac.firstChild);
     var ac = $(".alt-cizgi"); if (ac) ac.appendChild(el(h.replace("id='so-dil'", "")));
     function isaret() { $$(".so-dil button").forEach(function (b) { b.classList.toggle("aktif", b.getAttribute("data-dil") === dil); }); }

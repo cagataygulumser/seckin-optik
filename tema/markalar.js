@@ -156,43 +156,30 @@
     tet.insertAdjacentHTML("beforeend", "<span class='mk-ok'>" + ASAGI + "</span>");
     if (location.pathname === SAYFA || B.classList.contains("mk-marka")) tet.classList.add("aktif");
 
-    /* --- masaüstü paneli --- */
-    var satir = O.liste.map(function (m, i) {
-      return "<a class='mk-p-satir" + (i ? "" : " aktif") + "' data-m='" + esc(m.ad) + "' href='" + etiket(m.ad) + "' style='" + stil(m) + "'>" +
-        "<span class='mk-p-nokta'></span><span class='mk-p-ad'>" + esc(m.ad) + "<small>" + esc(m.kunye.kisa[EN ? 1 : 0]) + "</small></span><span class='mk-p-say'>" + m.say + "</span></a>";
+    /* --- masaüstü paneli: sade marka kartı --- */
+    var kutu = O.liste.map(function (m) {
+      return "<a class='mk2-k' href='" + etiket(m.ad) + "' style='" + stil(m) + "'><span class='mk2-g'><img alt='' loading='lazy' src='" + esc(gorsel(m.vitrin, 200)) + "'/></span>" +
+        "<span class='mk2-ad'>" + esc(m.ad) + "<small>" + sayiMetni(m.say) + "</small></span></a>";
     }).join("");
-    var panel = el("<div aria-label='" + t("Markalar", "Brands") + "' class='mk-panel' id='mk-panel' role='region'><div class='kap mk-p-ic'>" +
-      "<div class='mk-p-sol'><p class='eyebrow'>" + t("Markalar", "Brands") + "</p><nav class='mk-p-liste'>" + satir + "</nav>" +
-      "<a class='mk-p-tumu' href='" + SAYFA + "'>" + t("Tüm markaları keşfet", "Explore all brands") + OK + "</a>" +
-      "<p class='mk-p-guven'>" + KALKAN + "<span>" + t("Hepsi %100 orijinal ve faturalı", "All 100% authentic, with invoice") + "</span></p></div>" +
-      "<div class='mk-p-vitrin' id='mk-p-vitrin' aria-live='polite'></div></div></div>");
+    var panel = el("<div aria-label='" + t("Markalar", "Brands") + "' class='mk-panel mk2' id='mk-panel' role='region'>" +
+      "<div class='mk2-ust'><span>" + t("Markalar", "Brands") + " <b>" + O.liste.length + "</b></span><a href='" + SAYFA + "'>" + t("Tümünü keşfet", "Explore all") + OK + "</a></div>" +
+      "<nav class='mk2-izgara'>" + kutu + "</nav>" +
+      "<div class='mk2-alt'><span class='mk2-guven'>" + KALKAN + t("Hepsi %100 orijinal ve faturalı", "All 100% authentic, with invoice") + "</span>" +
+      "<button class='mk2-lux' type='button'>" + t("Luxottica yetkili satıcısıyız", "Authorised Luxottica retailer") + OK + "</button></div></div>");
     ust.appendChild(panel);
-    var vitrin = $("#mk-p-vitrin", panel), bekleA = 0, bekleK = 0;
-    function vitrinYaz(ad) {
-      var m = O.liste.filter(function (x) { return x.ad === ad; })[0]; if (!m) return;
-      $$(".mk-p-satir", panel).forEach(function (s) { s.classList.toggle("aktif", s.getAttribute("data-m") === ad); });
-      vitrin.setAttribute("style", stil(m));
-      vitrin.innerHTML =
-        "<a class='mk-p-gorsel' href='" + etiket(m.ad) + "' tabindex='-1'><img alt='" + esc(m.vitrin.baslik) + "' src='" + esc(gorsel(m.vitrin, 900)) + "'/></a>" +
-        "<div class='mk-p-metin'><p class='mk-koken'>" + esc(koken(m.kunye)) + "</p><h3>" + esc(m.ad) + "</h3><p class='mk-acik'>" + esc(m.kunye.metin[EN ? 1 : 0]) + "</p>" +
-        rakamlar(m) + "<div class='mk-cipler'>" + cipler(m, 2) + "</div>" +
-        "<a class='btn btn-koyu btn-sm' href='" + etiket(m.ad) + "'>" + (EN ? "All " + esc(m.ad) + " models" : "Tüm " + esc(m.ad) + " modelleri") + OK + "</a></div>" +
-        (m.yeniler.length > 1 ? "<div class='mk-p-yeni'><p>" + t("Son eklenenler", "Just added") + "</p><div>" + m.yeniler.map(miniKart).join("") + "</div></div>" : "");
-    }
-    vitrinYaz(O.liste[0].ad);
-    function ac() { clearTimeout(bekleK); if (panel.classList.contains("acik")) return; panel.classList.add("acik"); tet.setAttribute("aria-expanded", "true"); B.classList.add("mk-panel-acik"); olay("markalar_panel"); }
+    var bekleA = 0, bekleK = 0;
+    function konum() { var r = tet.getBoundingClientRect(), u = ust.getBoundingClientRect(), w = panel.offsetWidth || 660;
+      var x = r.left + r.width / 2 - w / 2 - u.left; x = Math.max(16, Math.min(x, u.width - w - 16)); panel.style.left = x + "px"; }
+    $(".mk2-lux", panel).addEventListener("click", function () { if (window.SO_BELGE) SO_BELGE.ac(""); });
+    function ac() { clearTimeout(bekleK); if (panel.classList.contains("acik")) return; konum(); panel.classList.add("acik"); tet.setAttribute("aria-expanded", "true"); B.classList.add("mk-panel-acik"); olay("markalar_panel"); }
     function kapat() { clearTimeout(bekleA); panel.classList.remove("acik"); tet.setAttribute("aria-expanded", "false"); B.classList.remove("mk-panel-acik"); }
     var masaustu = window.matchMedia("(min-width: 861px)");
     tet.addEventListener("mouseenter", function () { if (!masaustu.matches) return; clearTimeout(bekleK); bekleA = setTimeout(ac, 90); });
     tet.addEventListener("focus", function () { if (masaustu.matches) ac(); });
-    tet.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" && masaustu.matches) { e.preventDefault(); ac(); var s = $(".mk-p-satir", panel); if (s) s.focus(); } });
+    tet.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" && masaustu.matches) { e.preventDefault(); ac(); var s = $(".mk2-k", panel); if (s) s.focus(); } });
     $$("a", menu).forEach(function (a) { if (a !== tet) a.addEventListener("mouseenter", function () { if (masaustu.matches) kapat(); }); });
     ust.addEventListener("mouseleave", function () { clearTimeout(bekleA); bekleK = setTimeout(kapat, 180); });
     panel.addEventListener("mouseenter", function () { clearTimeout(bekleK); });
-    $$(".mk-p-satir", panel).forEach(function (s) {
-      var f = function () { vitrinYaz(s.getAttribute("data-m")); };
-      s.addEventListener("mouseenter", f); s.addEventListener("focus", f);
-    });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("acik")) { kapat(); tet.focus(); } });
     document.addEventListener("focusin", function (e) { if (panel.classList.contains("acik") && !panel.contains(e.target) && e.target !== tet) kapat(); });
     window.addEventListener("scroll", function () { if (panel.classList.contains("acik") && window.scrollY > 600 && !panel.matches(":hover")) kapat(); }, { passive: true });
@@ -205,7 +192,7 @@
     /* dil anahtarı dar ekranda üst bilgiden menüye taşınır (ek.js'teki tıklama dinleyicisi .so-dil button'u yakalar) */
     if (!$(".so-dil-mob", menu)) {
       var dl = EN ? "en" : "tr";
-      menu.appendChild(el("<div class='so-dil so-dil-mob' role='group' aria-label='" + t("Dil", "Language") + "'><span>" + t("Dil", "Language") + "</span><button class='" + (dl === "tr" ? "aktif" : "") + "' data-dil='tr' type='button'>Türkçe</button><button class='" + (dl === "en" ? "aktif" : "") + "' data-dil='en' type='button'>English</button></div>"));
+      menu.appendChild(el("<div class='so-dil so-dil-mob' role='group' aria-label='" + t("Dil", "Language") + "'><span>" + t("Dil", "Language") + "</span><button class='" + (dl === "tr" ? "aktif" : "") + "' data-dil='tr' type='button'><svg class='bayrak' viewBox='0 0 30 20' aria-hidden='true'><rect width='30' height='20' fill='#E30A17'/><circle cx='11' cy='10' r='5' fill='#fff'/><circle cx='12.25' cy='10' r='4' fill='#E30A17'/><path fill='#fff' d='M14.3 10l3.45-1.12-2.13 2.94V8.18l2.13 2.94z'/></svg>Türkçe</button><button class='" + (dl === "en" ? "aktif" : "") + "' data-dil='en' type='button'><svg class='bayrak' viewBox='0 0 60 40' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><rect width='60' height='40' fill='#012169'/><path d='M0 0l60 40M60 0L0 40' stroke='#fff' stroke-width='8'/><path d='M0 0l60 40M60 0L0 40' stroke='#C8102E' stroke-width='3'/><path d='M30 0v40M0 20h60' stroke='#fff' stroke-width='12'/><path d='M30 0v40M0 20h60' stroke='#C8102E' stroke-width='7'/></svg>English</button></div>"));
     }
     tet.addEventListener("click", function (e) {
       if (masaustu.matches) return;

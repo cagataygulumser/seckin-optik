@@ -156,13 +156,15 @@ body.rehber-liste #urunler.rehber{margin-top:8px}
 .so-cerez div{display:flex;gap:8px;flex:0 0 auto}
 
 /* ---------- dil anahtarı ---------- */
-.so-dil{display:inline-flex;align-items:center;gap:6px;margin-right:6px;font:700 13px/1 var(--font)}
-.so-dil i{font-style:normal;color:var(--cizgi)}
-.so-dil button{border:0;background:none;padding:6px 2px;font:inherit;color:var(--ikincil);cursor:pointer;border-bottom:2px solid transparent}
-.so-dil button.aktif{color:var(--lacivert);border-bottom-color:var(--mavi)}
+.so-dil{display:inline-flex;align-items:center;gap:2px;margin-right:8px;padding:3px;border-radius:999px;background:var(--zemin-2,#F1F4F9);font:700 12px/1 var(--font)}
+.so-dil button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:5px 9px 5px 6px;border-radius:999px;font:inherit;color:var(--ikincil);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.so-dil button:hover{color:var(--lacivert)}
+.so-dil button.aktif{background:#fff;color:var(--lacivert);box-shadow:0 1px 3px rgba(2,18,44,.14)}
+.bayrak{width:20px;height:14px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(2,18,44,.08);overflow:hidden}
+.so-dil button:not(.aktif) .bayrak{filter:saturate(.55);opacity:.85}
+.alt-cizgi .so-dil{background:rgba(255,255,255,.08)}
 .alt-cizgi .so-dil button{color:#8597B3}
-.alt-cizgi .so-dil button.aktif{color:#fff}
-.alt-cizgi .so-dil i{color:rgba(255,255,255,.2)}
+.alt-cizgi .so-dil button.aktif{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
 
 /* ---------- rehber sayfaları (yüz şekli, ölçü) ---------- */
 .so-rehber-izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0 28px}
