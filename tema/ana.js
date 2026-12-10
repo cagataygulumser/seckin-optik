@@ -118,7 +118,7 @@
     var katG = { "Kad": kodlu("PR16WS") || kodlu("VO5623S"), "Erkek": kodlu("CK25501S") || kodlu("RB3016"), "Unisex": kodlu("L6036S") || kodlu("RB3025") };
     $$(".kat-kart").forEach(function (a) {
       var h = decodeURIComponent(a.getAttribute("href") || "");
-      Object.keys(katG).forEach(function (k) { if (katG[k] && h.indexOf("/label/" + k) > -1) { var im = $("img", a); if (im) im.src = katG[k].resimler[0]; } });
+      Object.keys(katG).forEach(function (k) { if (katG[k] && h.indexOf("/label/" + k) > -1) { var im = $("img", a); if (im) im.src = SO.kucult(katG[k].resimler[0], 600); } });
     });
 
     /* 3) markalar: model sayısıyla */
@@ -135,7 +135,7 @@
     var seriHtml = AILELER.map(function (a) {
       var l = urunler.filter(a.t); if (!l.length) return "";
       var g = l.filter(function (u) { return u.kod === a.g; })[0] || l[0];
-      return "<a class='seri-kart' href='" + TUM + "?aile=" + a.k + "'><span class='seri-gorsel'><img alt='' loading='lazy' src='" + esc(g.resimler[0]) + "'/></span><b>" + esc(a.ad) + "</b><small>" + esc(a.alt) + "</small><em>" + l.length + " model</em></a>";
+      return "<a class='seri-kart' href='" + TUM + "?aile=" + a.k + "'><span class='seri-gorsel'><img alt='' loading='lazy' src='" + esc(SO.kucult(g.resimler[0], 600)) + "'/></span><b>" + esc(a.ad) + "</b><small>" + esc(a.alt) + "</small><em>" + l.length + " model</em></a>";
     }).join("");
     if (seriHtml) {
       var s1 = bolum("so-seriler", bas("Seriler", "İkon modeller", TUM, "Tüm gözlükler") + "<div class='seriler'>" + seriHtml + "</div>");
@@ -154,7 +154,7 @@
 
     /* 6) raflar */
     function rafKart(u) {
-      return "<a class='raf-kart' href='" + esc(u.url) + "'><span class='raf-gorsel'><img alt='" + esc(u.baslik) + "' loading='lazy' src='" + esc(u.resimler[0]) + "'/></span><small>" + esc(u.marka) + "</small><b>" + esc(u.model || u.baslik) + "</b><span class='raf-fiyat'>" + tl(u.fiyat) + (isFinite(u.eski) ? "<del>" + tl(u.eski) + "</del>" : "") + "</span></a>";
+      return "<a class='raf-kart' href='" + esc(u.url) + "'><span class='raf-gorsel'><img alt='" + esc(u.baslik) + "' loading='lazy' src='" + esc(SO.kucult(u.resimler[0], 600)) + "'/></span><small>" + esc(u.marka) + "</small><b>" + esc(u.model || u.baslik) + "</b><span class='raf-fiyat'>" + tl(u.fiyat) + (isFinite(u.eski) ? "<del>" + tl(u.eski) + "</del>" : "") + "</span></a>";
     }
     function raf(ust, h, liste, link, linkYazi) {
       if (liste.length < 3) return null;
