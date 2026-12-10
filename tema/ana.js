@@ -166,9 +166,9 @@
     var gruplar = {}, sirali = []; tarihli.forEach(function (u) { (gruplar[u.marka] = gruplar[u.marka] || []).push(u); });
     var adlar = Object.keys(gruplar).sort(function (a, b) { return gruplar[b].length - gruplar[a].length; });
     for (var gi = 0; sirali.length < tarihli.length && gi < 200; gi++) adlar.forEach(function (m) { if (gruplar[m][gi]) sirali.push(gruplar[m][gi]); });
-    /* yeni gelenler: son gelen partiden (en yeni üründen sonraki 10 gün) markalar sırayla */
+    /* yeni gelenler: son gelen partiden (en yeni ürünle aynı 36 saat) markalar sırayla */
     var sonT = tarihli.length ? new Date(tarihli[0].tarih).getTime() : 0;
-    var parti = sirali.filter(function (u) { return sonT - new Date(u.tarih).getTime() < 864e6; });
+    var parti = sirali.filter(function (u) { return sonT - new Date(u.tarih).getTime() < 1296e5; });
     var yeniler = parti.length >= 6 ? parti : sirali;
     var ucuz = urunler.slice().sort(function (a, b) { return a.fiyat - b.fiyat; });
     var raflar = [
