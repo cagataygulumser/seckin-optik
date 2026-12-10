@@ -87,7 +87,7 @@
     function kodlu(k) { return urunler.filter(function (u) { return u.kod === k; })[0]; }
 
     /* 1) dönen vitrin */
-    var secili = ["RB3025", "PR16WS", "L6063S", "RB2140", "CK24535S", "VO5623S", "PRA09S", "RB3016", "L6071S"].map(kodlu).filter(Boolean);
+    var secili = ["RB3025", "MU01YS", "PR16WS", "VE4480U", "L6063S", "RB2140", "CK24535S", "MU09WS", "VO5623S", "DG4438", "RB3016"].map(kodlu).filter(Boolean);
     var sol = $("#hero-sol"), et = $("#hero-etiket");
     if (sol && et && secili.length) {
       var i = 0, dur = false;
