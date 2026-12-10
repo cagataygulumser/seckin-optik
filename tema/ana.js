@@ -12,9 +12,11 @@
     { k: "wayfarer", g: "RB2140", ad: "Wayfarer", alt: "Klasik, Mega ve Reverse", t: function (u) { return u.aile === "wayfarer"; } },
     { k: "clubmaster", g: "RB3016", ad: "Clubmaster", alt: "Klasik ve Mega", t: function (u) { return u.aile === "clubmaster"; } },
     { k: "aviator", g: "RB3025", ad: "Aviator ve pilot", alt: "Damla camlı metal çerçeveler", t: function (u) { return u.marka === "Ray-Ban" && u.sekil === "pilot"; } },
-    { k: "round", g: "RB3447", ad: "Round", alt: "Round, Hexagonal ve Jack", t: function (u) { return u.marka === "Ray-Ban" && u.sekil === "yuvarlak"; } },
     { k: "ferrari", g: "RB3794M", ad: "Scuderia Ferrari", alt: "Ray-Ban Ferrari koleksiyonu", t: function (u) { return u.aile === "ferrari"; } },
-    { k: "cateye", g: "VO5623S", ad: "Vogue cat eye", alt: "Kedi gözü ve kelebek formlar", t: function (u) { return u.marka === "Vogue" && u.sekil === "cat-eye"; } }
+    { k: "cateye", g: "VO5623S", ad: "Vogue cat eye", alt: "Kedi gözü ve kelebek formlar", t: function (u) { return u.marka === "Vogue" && u.sekil === "cat-eye"; } },
+    { k: "prada", g: "PR16WS", ad: "Prada", alt: "Geometrik asetat ve imza üçgen", t: function (u) { return u.marka === "Prada"; } },
+    { k: "lacoste", g: "L6063S", ad: "Lacoste", alt: "Sportif kare ve yuvarlak formlar", t: function (u) { return u.marka === "Lacoste"; } },
+    { k: "calvin-klein", g: "CK24535S", ad: "Calvin Klein", alt: "Calvin Klein ve CK Jeans", t: function (u) { return u.marka === "Calvin Klein"; } }
   ];
   var BUTCE = [
     { k: "0-5000", ad: "₺5.000 altı" },
@@ -85,7 +87,7 @@
     function kodlu(k) { return urunler.filter(function (u) { return u.kod === k; })[0]; }
 
     /* 1) dönen vitrin */
-    var secili = ["RB3025", "RB2140", "RB3016", "RB0840S", "VO5623S", "RB3447"].map(kodlu).filter(Boolean);
+    var secili = ["RB3025", "PR16WS", "L6063S", "RB2140", "CK24535S", "VO5623S", "PRA09S", "RB3016", "L6071S"].map(kodlu).filter(Boolean);
     var sol = $("#hero-sol"), et = $("#hero-etiket");
     if (sol && et && secili.length) {
       var i = 0, dur = false;
@@ -113,7 +115,7 @@
     $$(".hero-btn a[href='#koleksiyon']").forEach(function (a) { a.href = TUM; });
 
     /* 2) kategori kartlarının görselleri */
-    var katG = { "Kad": kodlu("VO5623S") || kodlu("VO5496SI"), "Erkek": kodlu("RB3016") || kodlu("RB4181"), "Unisex": kodlu("RB3025") || kodlu("RB2140") };
+    var katG = { "Kad": kodlu("PR16WS") || kodlu("VO5623S"), "Erkek": kodlu("CK25501S") || kodlu("RB3016"), "Unisex": kodlu("L6036S") || kodlu("RB3025") };
     $$(".kat-kart").forEach(function (a) {
       var h = decodeURIComponent(a.getAttribute("href") || "");
       Object.keys(katG).forEach(function (k) { if (katG[k] && h.indexOf("/label/" + k) > -1) { var im = $("img", a); if (im) im.src = katG[k].resimler[0]; } });
@@ -164,7 +166,10 @@
     var gruplar = {}, sirali = []; tarihli.forEach(function (u) { (gruplar[u.marka] = gruplar[u.marka] || []).push(u); });
     var adlar = Object.keys(gruplar).sort(function (a, b) { return gruplar[b].length - gruplar[a].length; });
     for (var gi = 0; sirali.length < tarihli.length && gi < 200; gi++) adlar.forEach(function (m) { if (gruplar[m][gi]) sirali.push(gruplar[m][gi]); });
-    var yeniler = sirali;
+    /* yeni gelenler: son gelen partiden (en yeni üründen sonraki 10 gün) markalar sırayla */
+    var sonT = tarihli.length ? new Date(tarihli[0].tarih).getTime() : 0;
+    var parti = sirali.filter(function (u) { return sonT - new Date(u.tarih).getTime() < 864e6; });
+    var yeniler = parti.length >= 6 ? parti : sirali;
     var ucuz = urunler.slice().sort(function (a, b) { return a.fiyat - b.fiyat; });
     var raflar = [
       raf("Yeni", "Yeni gelenler", yeniler, TUM, "Tümünü gör"),

@@ -23,6 +23,9 @@
     "Markalar": "Brands", "Koleksiyondaki markalar": "Brands in the collection",
     /* ana sayfa: seriler, bütçe, raflar */
     "Ray-Ban ve Vogue başta olmak üzere 100'den fazla orijinal güneş gözlüğü. Optisyen danışmanlığıyla seçin, aynı gün kargoda.": "More than 100 authentic sunglasses, led by Ray-Ban and Vogue. Choose with an optician's advice; shipped the same day.",
+    "Ray-Ban, Prada, Lacoste, Calvin Klein ve Vogue başta olmak üzere 200'e yakın orijinal güneş gözlüğü. Optisyen danışmanlığıyla seçin, aynı gün kargoda.": "Nearly 200 authentic sunglasses from Ray-Ban, Prada, Lacoste, Calvin Klein, Vogue and more. Choose with an optician's advice; shipped the same day.",
+    "Ray-Ban, Prada, Lacoste, Calvin Klein ve Vogue başta olmak üzere orijinal güneş gözlükleri. Optisyen danışmanlığıyla seçin, aynı gün kargoda.": "Authentic sunglasses from Ray-Ban, Prada, Lacoste, Calvin Klein, Vogue and more. Choose with an optician's advice; shipped the same day.",
+    "Geometrik asetat ve imza üçgen": "Geometric acetate and the signature triangle", "Sportif kare ve yuvarlak formlar": "Sporty square and round shapes", "Calvin Klein ve CK Jeans": "Calvin Klein and CK Jeans",
     "%30'a varan indirim": "Up to 30% off", "· %100 orijinal ve faturalı · Aynı gün": "· 100% authentic, with invoice · Same-day",
     "Seriler": "Series", "Seri": "Series", "İkon modeller": "Iconic models", "Tüm gözlükler": "All sunglasses", "Tüm gözlükler →": "All sunglasses →", "Tümünü gör →": "View all →", "₺5.000 altı →": "Under ₺5,000 →",
     "Klasik, Mega ve Reverse": "Classic, Mega and Reverse", "Klasik ve Mega": "Classic and Mega", "Aviator ve pilot": "Aviator and pilot", "Damla camlı metal çerçeveler": "Teardrop metal frames", "Round, Hexagonal ve Jack": "Round, Hexagonal and Jack", "Ray-Ban Ferrari koleksiyonu": "Ray-Ban Ferrari collection", "Kedi gözü ve kelebek formlar": "Cat-eye and butterfly shapes",

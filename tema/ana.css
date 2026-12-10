@@ -11,7 +11,7 @@
 .kart>.rozet:not(.tukendi):not(.yeni){display:none}
 
 /* seriler */
-.seriler{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.seriler{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .seri-kart{display:flex;flex-direction:column;gap:4px;background:var(--zemin-2);border-radius:var(--r-lg);padding:16px 16px 18px;color:var(--lacivert);transition:transform .2s,box-shadow .2s,background .2s}
 .seri-kart:hover{transform:translateY(-4px);box-shadow:var(--golge);background:#fff}
 .seri-gorsel{display:block;aspect-ratio:4/3;margin-bottom:8px}
@@ -52,7 +52,7 @@ body.ana-raf #koleksiyon{display:none}
 .so-seri-kaldir{white-space:nowrap}
 
 @media (max-width:1000px){
-  .seriler{grid-template-columns:repeat(3,1fr)}
+  .seriler{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:700px){
   .seriler{grid-template-columns:repeat(2,1fr);gap:12px}
