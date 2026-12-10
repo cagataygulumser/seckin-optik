@@ -25,10 +25,30 @@ def ek_acilar():
         b, _, n = x.partition(":"); d[b] = int(n) if n else 4
     return d
 
+def tablo():
+    js = open(os.path.join(DEPO, "tema/seckin.js"), encoding="utf8").read()
+    m = re.search(r'fiyatTablosu:\s*"([^"]*)"', js)
+    if not m or not m.group(1): return {}
+    import csv, io
+    u = f"https://docs.google.com/spreadsheets/d/{m.group(1)}/gviz/tq?tqx=out:csv"
+    t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})).read().decode("utf8")
+    rows = list(csv.reader(io.StringIO(t))); h = [x.strip().lower() for x in rows[0]]; out = {}
+    def say(v):
+        v = re.sub(r"[₺TLtl\s]", "", v or "")
+        if "," in v and "." in v: v = v.replace(".", "").replace(",", ".")
+        elif "," in v: v = v.replace(",", ".")
+        try: return float(v)
+        except ValueError: return None
+    for r in rows[1:]:
+        k = r[h.index("model")].strip().upper()
+        st = r[h.index("stok")].strip().lower() if "stok" in h else ""
+        out[k] = (say(r[h.index("satış fiyatı")]), say(r[h.index("eski fiyat")]), ("yok" if re.search("yok|^0$|tükendi|hayır", st) else "var") if st else "")
+    return out
+
 def temiz(s): return html.unescape(re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 def main():
-    EK = ek_acilar(); items = []
+    EK = ek_acilar(); items = []; T = tablo()
     for e in yazilar():
         c = e["content"]["$t"]
         m = re.search(r'<div class="so-urun"([^>]*)>', c)
@@ -41,6 +61,11 @@ def main():
         ana = imgs[0]; ek = []
         mm = re.search(r"/img/urunler/([a-z0-9-]+)-1\.jpg$", ana)
         if mm and mm.group(1) in EK: ek = [f"{KOK}{mm.group(1)}-{i}.jpg" for i in range(2, EK[mm.group(1)] + 1)]
+        x = T.get(a.get("model", "").strip().upper())
+        if x:
+            if x[0]: a["fiyat"] = str(x[0])
+            if x[1]: a["eski-fiyat"] = str(x[1])
+            if x[2]: a["stok"] = x[2]
         try: fiyat = float(a.get("fiyat", "0"))
         except ValueError: continue
         try: eski = float(a.get("eski-fiyat") or 0)
