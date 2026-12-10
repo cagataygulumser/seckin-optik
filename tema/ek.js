@@ -597,7 +597,7 @@
       if (!x) { is.style.display = "none"; return; }
       is.style.display = ""; is.setAttribute("style", kutuStil(x)); is.classList.remove("nabiz"); void is.offsetWidth; is.classList.add("nabiz");
       var img = m.querySelector(".lx-sayfa img"); var y = img.offsetHeight * x[2] / 100 - bel.clientHeight / 2;
-      bel.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      bel.scrollTo({ top: Math.max(0, y), left: x[1] ? bel.scrollWidth - bel.clientWidth : 0, behavior: "smooth" });
       [].forEach.call(m.querySelectorAll(".lx-markalar button"), function (b) { b.classList.toggle("aktif", LUX[+b.getAttribute("data-i")] === x); });
     }
     var img = m.querySelector(".lx-sayfa img"); if (img.complete) isaretle(r); else img.addEventListener("load", function () { isaretle(r); });
