@@ -268,7 +268,7 @@ function listeKur(hepsi){
       if(D.sira==="artan")return a.fiyat-b.fiyat;
       if(D.sira==="azalan")return b.fiyat-a.fiyat;
       if(D.sira==="indirim")return indirimYuzde(b)-indirimYuzde(a);
-      return (a.stok==="yok")-(b.stok==="yok")||new Date(b.tarih)-new Date(a.tarih);
+      if(q&&window.SO_PUAN){var dp=window.SO_PUAN(b,D.q,urunler)-window.SO_PUAN(a,D.q,urunler);if(dp)return dp}return (a.stok==="yok")-(b.stok==="yok")||new Date(b.tarih)-new Date(a.tarih);
     });
     var g=$("#urunler");
     if(!gorunen.length){g.innerHTML="<div class='bos-durum'><p><b>Aradığınız modeli bulamadık.</b></p><p>Model kodunu WhatsApp'tan gönderin, stok ve fiyat bilgisini hemen iletelim.</p><a class='btn btn-bogaz' href='"+waLink("Merhaba, şu modeli arıyorum: "+D.q)+"' rel='noopener' target='_blank'>WhatsApp'tan sor</a></div>"}

@@ -276,3 +276,47 @@ body.so-tam .so-ast-dugme,html.pd-fs-on .so-ast-dugme{display:none!important}
 .od-kutu{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .od-kutu *{min-width:0}
 @media (max-width:640px){.od-kutu{padding:18px}}
+
+/* ---------- Aninda arama paneli ---------- */
+.aa-panel{position:absolute;left:0;right:0;top:calc(100% + 10px);background:#fff;border:1px solid var(--cizgi);border-radius:20px;box-shadow:0 24px 60px -18px rgba(2,18,44,.28),0 2px 6px rgba(2,18,44,.05);padding:16px;z-index:60;max-height:min(70vh,620px);overflow:auto;animation:aaGel .16s ease-out}
+@keyframes aaGel{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.aa-baslik{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil);margin:4px 4px 10px}
+.aa-sil{border:0;background:none;color:var(--mavi);font:600 12px/1 var(--font);letter-spacing:0;text-transform:none;cursor:pointer}
+.aa-cipler{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.aa-cip{border:1px solid var(--cizgi);background:var(--zemin-2);border-radius:var(--r-pill);padding:8px 14px;font:600 13px/1 var(--font);color:var(--lacivert);cursor:pointer;transition:.15s}
+.aa-cip:hover{border-color:var(--mavi);background:var(--mavi-acik);color:var(--mavi)}
+.aa-cip.son::before{content:"↺";margin-right:6px;color:var(--ikincil)}
+.aa-cip.oneri{background:var(--mavi-acik);border-color:transparent;color:var(--mavi)}
+.aa-ipucu{margin:0 4px;font-size:12.5px;color:var(--ikincil)}
+.aa-anlasilan{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 4px 12px}
+.aa-anlasilan span{font:700 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil);margin-right:4px}
+.aa-anlasilan b{background:var(--lacivert);color:#fff;border-radius:var(--r-pill);padding:5px 11px;font:600 12px/1 var(--font)}
+.aa-not{margin:0 4px 10px;font-size:12.5px;color:var(--ikincil)}
+.aa-markalar{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 12px}
+.aa-markalar a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cizgi);border-radius:var(--r-pill);padding:6px 6px 6px 12px;font:600 13px/1 var(--font)}
+.aa-markalar a:hover{border-color:var(--mavi);color:var(--mavi)}
+.aa-markalar span{background:var(--zemin-2);border-radius:var(--r-pill);padding:4px 8px;font-size:11px;color:var(--ikincil)}
+.aa-liste{display:grid;gap:2px}
+.aa-urun{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:8px;border-radius:14px;transition:background .12s}
+.aa-urun:hover,.aa-urun.aa-sec{background:var(--zemin-2)}
+.aa-g{width:72px;height:52px;border-radius:10px;background:var(--zemin-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.aa-g img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.aa-m{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.aa-m small{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--mavi)}
+.aa-m b{font:700 14.5px/1.35 var(--font);color:var(--lacivert);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aa-m em{font-style:normal;font-size:12.5px;color:var(--ikincil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aa-f{text-align:right;display:flex;flex-direction:column;line-height:1.3}
+.aa-f b{font:800 14.5px/1.3 var(--font);color:var(--lacivert)}
+.aa-f s{font-size:12px;color:var(--ikincil)}
+.aa-f i{font-style:normal;font-size:12px;color:var(--indirim);font-weight:700}
+.aa-tumu{display:flex;width:100%;justify-content:center;gap:8px;margin-top:10px;border:0;border-radius:14px;background:var(--lacivert);color:#fff;padding:13px;font:700 14px/1 var(--font);cursor:pointer}
+.aa-tumu:hover{background:var(--mavi)}
+.aa-yok{text-align:center;padding:18px 8px 8px}
+.aa-yok p{margin:10px 0 14px;color:var(--ikincil)}
+.aa-yok .btn{margin-top:6px}
+.aa-yuk{margin:8px 4px;color:var(--ikincil);font-size:13.5px}
+@media (max-width:640px){
+  .aa-panel{position:fixed;left:10px;right:10px;top:auto;margin-top:10px;max-height:70vh;border-radius:18px;padding:12px}
+  .aa-urun{grid-template-columns:60px 1fr auto;gap:10px}
+  .aa-g{width:60px;height:44px}
+}
