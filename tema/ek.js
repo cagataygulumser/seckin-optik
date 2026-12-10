@@ -629,3 +629,93 @@
   document.addEventListener("so:urun", kur); if (window.SO_URUN) kur();
   window.SO_BELGE = { ac: function (marka) { modalAc(bul(marka) || null); } };
 })();
+
+/* ---------- Son bakılanlar + Karşılaştırma ---------- */
+(function () {
+  "use strict";
+  var EN = false; try { EN = JSON.parse(localStorage.getItem("so_dil") || '"tr"') === "en"; } catch (e) {}
+  function t(tr, en) { return EN ? en : tr; }
+  function oku(k) { try { return JSON.parse(localStorage.getItem(k) || "[]") || []; } catch (e) { return []; } }
+  function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function tl(n) { return window.SO && SO.tl ? SO.tl(n) : "₺" + n; }
+  function yol(u) { try { return new URL(u, location.href).pathname; } catch (e) { return u; } }
+  var SEK = { pilot: ["Pilot", "Aviator"], "cat-eye": ["Cat eye", "Cat eye"], kare: ["Kare", "Square"], koseli: ["Köşeli", "Rectangular"], oval: ["Oval", "Oval"], yuvarlak: ["Yuvarlak", "Round"], clubmaster: ["Clubmaster", "Browline"] };
+  function ozet(u) { return { url: u.url, baslik: u.baslik, marka: u.marka, model: u.model || u.baslik, fiyat: u.fiyat, eski: u.eski, img: (u.resimler || [])[0] || "", olcu: u.olcu || "", sekil: u.sekil || "", cam: u.camRenk || "", pol: u.polarize || "", cins: u.cinsiyet || "", stok: u.stok || "" }; }
+  function mini(u) {
+    return "<a class='sb-k' href='" + esc(u.url) + "'><span class='sb-g'><img alt='' loading='lazy' src='" + esc(u.img) + "'/></span><span class='sb-m'>" + esc(u.marka) + "</span><b>" + esc(u.model) + "</b><span class='sb-f'>" + tl(u.fiyat) + "</span></a>";
+  }
+  /* --- son bakılanlar --- */
+  function sonBakilanBolum(liste, baslik) {
+    if (liste.length < 2) return null;
+    var s = document.createElement("section"); s.className = "bolum sb-bolum";
+    s.innerHTML = "<div class='kap'><div class='sb-bas'><div><p class='eyebrow'>" + t("Geçmişiniz", "Your history") + "</p><h2>" + baslik + "</h2></div><button class='sb-temizle' type='button'>" + t("Temizle", "Clear") + "</button></div><div class='sb-serit'>" + liste.map(mini).join("") + "</div></div>";
+    s.querySelector(".sb-temizle").addEventListener("click", function () { yaz("so_son", []); s.remove(); });
+    return s;
+  }
+  function urundeKur() {
+    var u = window.SO_URUN; if (!u || document.querySelector(".sb-k-btn")) return;
+    var liste = oku("so_son").filter(function (x) { return yol(x.url) !== yol(u.url); });
+    var b = sonBakilanBolum(liste.slice(0, 10), t("Son baktıklarınız", "Recently viewed"));
+    var hedef = document.getElementById("so-yazi");
+    if (b && hedef) hedef.appendChild(b);
+    liste.unshift(ozet(u)); yaz("so_son", liste.slice(0, 12));
+    /* karşılaştır düğmesi */
+    var btnler = document.querySelector(".urun-btnler"); if (!btnler) return;
+    var k = document.createElement("button"); k.type = "button"; k.className = "so-kalp urun sb-k-btn";
+    k.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H4v18h4M16 3h4v18h-4M12 7v10M9 10l3-3 3 3M9 14l3 3 3-3'/></svg><span></span>";
+    btnler.appendChild(k);
+    function durum() { var var_ = oku("so_kars").some(function (x) { return yol(x.url) === yol(u.url); }); k.classList.toggle("dolu-k", var_); k.querySelector("span").textContent = var_ ? t("Karşılaştırmada", "In comparison") : t("Karşılaştır", "Compare"); }
+    k.addEventListener("click", function () {
+      var l = oku("so_kars"), i = -1; l.forEach(function (x, j) { if (yol(x.url) === yol(u.url)) i = j; });
+      if (i > -1) l.splice(i, 1); else { if (l.length >= 3) l.shift(); l.push(ozet(u)); }
+      yaz("so_kars", l); durum(); cubuk();
+    });
+    durum();
+  }
+  function anasayfaKur() {
+    if (document.body.classList.contains("v-tekil") || window.SO_URUN) return;
+    var kol = document.getElementById("koleksiyon"); if (!kol || document.querySelector(".sb-bolum")) return;
+    var b = sonBakilanBolum(oku("so_son").slice(0, 10), t("Kaldığınız yerden devam edin", "Pick up where you left off"));
+    if (b) kol.parentNode.insertBefore(b, kol);
+  }
+  /* --- karşılaştırma çubuğu ve tablo --- */
+  function cubuk() {
+    var l = oku("so_kars"), c = document.getElementById("sb-cubuk");
+    if (!l.length) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement("div"); c.id = "sb-cubuk"; document.body.appendChild(c); }
+    c.innerHTML = "<div class='sb-c-g'>" + l.map(function (x) { return "<img alt='' src='" + esc(x.img) + "'/>"; }).join("") + "</div><span>" + t("Karşılaştırma", "Comparison") + " <b>" + l.length + "/3</b></span>" +
+      "<button class='btn btn-ana btn-sm' type='button' data-ac='1'" + (l.length < 2 ? " disabled" : "") + ">" + t("Karşılaştır", "Compare") + "</button><button class='sb-c-x' type='button' aria-label='" + t("Temizle", "Clear") + "'>×</button>";
+    c.querySelector("[data-ac]").onclick = tablo;
+    c.querySelector(".sb-c-x").onclick = function () { yaz("so_kars", []); cubuk(); var k = document.querySelector(".sb-k-btn"); if (k) { k.classList.remove("dolu-k"); k.querySelector("span").textContent = t("Karşılaştır", "Compare"); } };
+  }
+  function tablo() {
+    var l = oku("so_kars"); if (l.length < 2) return;
+    var satir = function (ad, f) { return "<tr><th>" + ad + "</th>" + l.map(function (x) { return "<td>" + (f(x) || "—") + "</td>"; }).join("") + "</tr>"; };
+    var ucuz = Math.min.apply(null, l.map(function (x) { return +x.fiyat || 1e9; }));
+    var m = document.createElement("div"); m.className = "lx-modal sb-modal";
+    m.innerHTML = "<div class='lx-kutu'><div class='lx-ust'><div><b>" + t("Gözlük karşılaştırma", "Compare sunglasses") + "</b><small>" + l.length + " " + t("model yan yana", "models side by side") + "</small></div><button class='lx-kapat' type='button'>×</button></div>" +
+      "<div class='sb-tablo-k'><table class='sb-tablo'><thead><tr><th></th>" + l.map(function (x) { return "<td><a href='" + esc(x.url) + "'><span class='sb-g'><img alt='' src='" + esc(x.img) + "'/></span><span class='sb-m'>" + esc(x.marka) + "</span><b>" + esc(x.model) + "</b></a></td>"; }).join("") + "</tr></thead><tbody>" +
+      satir(t("Fiyat", "Price"), function (x) { return "<strong" + (+x.fiyat === ucuz ? " class='sb-en'" : "") + ">" + tl(x.fiyat) + "</strong>" + (+x.fiyat === ucuz ? "<small>" + t("en uygun", "best price") + "</small>" : ""); }) +
+      satir(t("Ölçü", "Size"), function (x) { var o = (x.olcu || "").split(/[-\/ ]+/).filter(Boolean); return o.length ? o.join(" · ") + " mm" : ""; }) +
+      satir(t("Ekartman", "Lens width"), function (x) { var o = (x.olcu || "").split(/[-\/ ]+/)[0]; return o ? o + " mm" : ""; }) +
+      satir(t("Çerçeve şekli", "Frame shape"), function (x) { return SEK[x.sekil] ? SEK[x.sekil][EN ? 1 : 0] : ""; }) +
+      satir(t("Cam rengi", "Lens colour"), function (x) { return esc(x.cam); }) +
+      satir(t("Polarize", "Polarised"), function (x) { return /var|evet|polar/i.test(x.pol) ? "✓" : t("Hayır", "No"); }) +
+      satir(t("Cinsiyet", "Gender"), function (x) { return esc(x.cins); }) +
+      satir(t("Stok", "Stock"), function (x) { return x.stok === "yok" ? t("Tükendi", "Sold out") : t("Stokta", "In stock"); }) +
+      "<tr><th></th>" + l.map(function (x, i) { return "<td><a class='btn btn-koyu btn-sm' href='" + esc(x.url) + "'>" + t("İncele", "View") + "</a> <button class='sb-cikar' data-i='" + i + "' type='button'>" + t("Çıkar", "Remove") + "</button></td>"; }).join("") + "</tr>" +
+      "</tbody></table></div></div>";
+    document.body.appendChild(m); document.documentElement.style.overflow = "hidden";
+    function kapat() { m.remove(); document.documentElement.style.overflow = ""; }
+    m.addEventListener("click", function (e) {
+      if (e.target === m || e.target.closest(".lx-kapat")) return kapat();
+      var c = e.target.closest(".sb-cikar"); if (c) { var ll = oku("so_kars"); ll.splice(+c.getAttribute("data-i"), 1); yaz("so_kars", ll); kapat(); cubuk(); if (ll.length >= 2) tablo(); var k = document.querySelector(".sb-k-btn"); if (k && window.SO_URUN) { var v = ll.some(function (x) { return yol(x.url) === yol(SO_URUN.url); }); k.classList.toggle("dolu-k", v); k.querySelector("span").textContent = v ? t("Karşılaştırmada", "In comparison") : t("Karşılaştır", "Compare"); } }
+    });
+    document.addEventListener("keydown", function es(e) { if (e.key === "Escape") { kapat(); document.removeEventListener("keydown", es); } });
+  }
+  document.addEventListener("so:urun", urundeKur); if (window.SO_URUN) urundeKur();
+  function hazir() { anasayfaKur(); cubuk(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hazir); else hazir();
+  setTimeout(anasayfaKur, 1500);
+})();
