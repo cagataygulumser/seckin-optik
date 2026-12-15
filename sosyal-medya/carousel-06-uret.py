@@ -13,7 +13,7 @@ H=[('PR16WS 2AU6S1 53','ANNEYE','Kaplumbağa desenli geometrik çerçeve, kahver
 n=len(H)+2
 h=kapak(n,'YILBAŞI','Yılbaşı <em>hediye rehberi.</em>','Kime ne alacağınızı düşünmeyin; her sevdiğinize uygun bir orijinal gözlük seçtik. Kaydırın.',[H[0][0],H[2][0],H[5][0]])
 h+=''.join(urun(i+2,n,m,kat,'HEDİYE',t,kb,k) for i,(m,kat,t,kb,k) in enumerate(H))
-h+=son(n,n,'Hediyeniz <em>hazır.</em>','Tüm modeller orijinal, faturalı ve orijinal kılıfıyla. Mağazamızda deneyebilir, sitemizden aynı gün kargoyla sipariş verebilirsiniz.','seckinoptikcanakkale.com')
+h+=son(n,n,'Hediyeniz <em>hazır.</em>','Tüm modeller orijinal ve faturalı. Modelleri sitemizde inceleyebilir, satın almak için mağazamızla iletişime geçebilirsiniz.','WhatsApp · 0541 867 24 54')
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1350})

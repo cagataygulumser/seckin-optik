@@ -77,7 +77,7 @@ CB=[('CBS2138 C2 59','Çerçevesiz cat eye, altın saplarında örgü detayı. K
 n=len(CB)+2
 c1=kapak(n,'YENİ GELENLER','Captain <em>Brooks</em> vitrinde.','İtalyan tasarımı, mineral camlı 50 yeni model şimdi Seçkin Optik\'te. Kaydırın, öne çıkanları görün.',[CB[0][0],CB[3][0],CB[4][0]])
 c1+=''.join(urun(i+2,n,m,'CAPTAIN BROOKS','YENİ',t,kb,k) for i,(m,t,kb,k) in enumerate(CB))
-c1+=son(n,n,'50 model, <em>tek adres.</em>','Tüm Captain Brooks koleksiyonu sitemizde. Mağazamızda deneyebilir, aynı gün kargo ile sipariş verebilirsiniz.','seckinoptikcanakkale.com')
+c1+=son(n,n,'50 model, <em>tek adres.</em>','Tüm Captain Brooks koleksiyonunu sitemizde inceleyebilir, mağazamızda deneyebilirsiniz. Satın almak için mağazamızla iletişime geçin.','WhatsApp · 0541 867 24 54')
 # 2) Orijinallik
 BR=['Ray-Ban','Vogue','Prada','Miu Miu','Versace','Dolce&amp;Gabbana','Emporio Armani','Armani Exchange','Burberry','Persol','Oakley','Michael Kors','Jimmy Choo','Giorgio Armani','Prada Linea Rossa','Ferrari','Swarovski','Tiffany &amp; Co.']
 n2=6
@@ -93,7 +93,7 @@ c2=f"""<section class='s koyu' id='s1'><div class='halka'></div><div class='muhu
 <div class='adim'><b>1</b><div><h3>Faturasını isteyin</h3><p>Orijinal ürün faturalı satılır. Fatura, iade ve garanti hakkınızın da güvencesidir.</p></div></div>
 <div class='adim'><b>2</b><div><h3>Sap içindeki kodlara bakın</h3><p>Model, renk kodu ve ölçüler sapın iç yüzünde yazar; kutu ve etiketle aynı olmalıdır.</p></div></div>
 <div class='adim'><b>3</b><div><h3>Satıcının yetkisini sorun</h3><p>Yetkili satıcı, markanın dağıtıcısından aldığı belgeyi gösterebilir.</p></div></div>{alt(5,n2)}</section>"""
-c2+=son(6,n2,'Gönül rahatlığıyla <em>seçin.</em>','Tüm ürünlerimiz %100 orijinal, faturalı ve orijinal kılıfıyla gönderilir.','seckinoptikcanakkale.com')
+c2+=son(6,n2,'Gönül rahatlığıyla <em>seçin.</em>','Tüm ürünlerimiz %100 orijinal, faturalı ve orijinal kılıfıyla satılır. Bilgi için mağazamızla iletişime geçebilirsiniz.','WhatsApp · 0541 867 24 54')
 # 3) Prada & Miu Miu
 PM=[('MU09WS 19L09T','Miu Miu','Yeşil asetat, köşeli form, sapta büyük Miu Miu yazısı. Koyu gri cam.','STİL','Zarif ve günlük'),
     ('MU11ZS 16K07O 51','Miu Miu','İnce siyah asetat, dikdörtgen form. Sarı cam, sapta altın logo.','STİL','90\'lar esintisi'),
@@ -102,7 +102,7 @@ PM=[('MU09WS 19L09T','Miu Miu','Yeşil asetat, köşeli form, sapta büyük Miu 
 n3=len(PM)+2
 c3=kapak(n3,'YENİ SEZON','Prada ve <em>Miu Miu.</em>','İtalyan modasının iki imzası, yeni modelleriyle Seçkin Optik\'te.',[PM[0][0],PM[2][0],PM[1][0]])
 c3+=''.join(urun(i+2,n3,m,b.upper(),'YENİ SEZON',t,kb,k) for i,(m,b,t,kb,k) in enumerate(PM))
-c3+=son(n3,n3,'Luxottica yetkili <em>satıcısıyız.</em>','Prada ve Miu Miu dahil tüm modellerimiz orijinal ve faturalıdır. Koleksiyonun tamamı sitemizde.','seckinoptikcanakkale.com')
+c3+=son(n3,n3,'Luxottica yetkili <em>satıcısıyız.</em>','Prada ve Miu Miu dahil tüm modellerimiz orijinal ve faturalıdır. Koleksiyonun tamamı sitemizde; satın almak için mağazamızla iletişime geçebilirsiniz.','WhatsApp · 0541 867 24 54')
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch()
