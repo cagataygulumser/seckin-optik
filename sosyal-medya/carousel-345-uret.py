@@ -93,7 +93,7 @@ c2=f"""<section class='s koyu' id='s1'><div class='halka'></div><div class='muhu
 <div class='adim'><b>1</b><div><h3>Faturasını isteyin</h3><p>Orijinal ürün faturalı satılır. Fatura, iade ve garanti hakkınızın da güvencesidir.</p></div></div>
 <div class='adim'><b>2</b><div><h3>Sap içindeki kodlara bakın</h3><p>Model, renk kodu ve ölçüler sapın iç yüzünde yazar; kutu ve etiketle aynı olmalıdır.</p></div></div>
 <div class='adim'><b>3</b><div><h3>Satıcının yetkisini sorun</h3><p>Yetkili satıcı, markanın dağıtıcısından aldığı belgeyi gösterebilir.</p></div></div>{alt(5,n2)}</section>"""
-c2+=son(6,n2,'Gönül rahatlığıyla <em>seçin.</em>','Tüm ürünlerimiz %100 orijinal, faturalı ve orijinal kılıfıyla satılır. Bilgi için mağazamızla iletişime geçebilirsiniz.','WhatsApp · 0541 867 24 54')
+c2+=son(6,n2,'Gönül rahatlığıyla <em>seçebilirsiniz.</em>','Tüm ürünlerimiz %100 orijinal, faturalı ve orijinal kılıfıyla satılır. Bilgi için mağazamızla iletişime geçebilirsiniz.','WhatsApp · 0541 867 24 54')
 # 3) Prada & Miu Miu
 PM=[('MU09WS 19L09T','Miu Miu','Yeşil asetat, köşeli form, sapta büyük Miu Miu yazısı. Koyu gri cam.','STİL','Zarif ve günlük'),
     ('MU11ZS 16K07O 51','Miu Miu','İnce siyah asetat, dikdörtgen form. Sarı cam, sapta altın logo.','STİL','90\'lar esintisi'),
