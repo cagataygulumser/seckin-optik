@@ -23,10 +23,13 @@ function satisKapaliYazilari(){
   if(AYAR.satisAktif)return;
   function hepsi(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
   function degis(el,a,b){if(el.innerHTML.search(a)>-1)el.innerHTML=el.innerHTML.replace(a,b)}
+  function simge(e,yol){var k=e.parentNode.querySelector(".ik svg");if(k)k.innerHTML=yol}
   hepsi(".duyuru",function(e){degis(e,/Aynı gün\s*<b>\s*ücretsiz kargo\s*<\/b>/,"Online satış <b>çok yakında</b>")});
   hepsi("p.alt",function(e){degis(e,/seçin, aynı gün kargoda\./,"seçin, fiyatı WhatsApp'tan sorun.")});
   hepsi(".hero-rakam div",function(e){if(/Ücretsiz kargo/.test(e.textContent))e.innerHTML="<b>WhatsApp</b><span>Fiyat sorun</span>"});
-  hepsi("li>span",function(e){if(/^\s*Aynı gün kargo/.test(e.textContent))e.innerHTML="<a href='"+waLink("Merhaba, bir güneş gözlüğünün fiyatını öğrenmek istiyorum.")+"' rel='noopener' target='_blank'>WhatsApp'tan fiyat sor</a><small>Online satış çok yakında</small>"});
+  hepsi("li>span",function(e){if(!/^\s*Aynı gün kargo/.test(e.textContent))return;simge(e,"<path d='M4 20l1.3-4A8 8 0 1 1 8.2 18.9z'/><path d='M9 11h6M9 14h4'/>");e.innerHTML="<a href='"+waLink("Merhaba, bir güneş gözlüğünün fiyatını öğrenmek istiyorum.")+"' rel='noopener' target='_blank'>WhatsApp'tan fiyat sor</a><small>Online satış çok yakında</small>"});
+  hepsi("li>span",function(e){if(!/^\s*Güvenli ödeme\s*PayTR/.test(e.textContent))return;simge(e,"<path d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z'/><circle cx='12' cy='9.500' r='2.500'/>");e.innerHTML="Mağazada deneyin<small>Çanakkale ve Gelibolu</small>"});
+  hepsi("footer .odeme",function(e){e.style.display="none"});
   hepsi(".neden-kart p",function(e){degis(e,/faturalı ve garantili olarak gönderilir/,"faturalı ve garantili olarak teslim edilir")});
   hepsi(".so-kart",function(e){if(/Siparişiniz aynı gün kargoya verilir/.test(e.textContent))e.innerHTML="<span class='so-rakam'>Çok yakında</span><h3>Online satış</h3><p>Sitemizde ve pazar yerlerinde açılıyor. Şimdilik fiyatı WhatsApp'tan sorabilirsiniz.</p>"});
   hepsi("details",function(e){

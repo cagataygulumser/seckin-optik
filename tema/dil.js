@@ -3,6 +3,8 @@
   "use strict";
   var S = {
     /* online satış kapalıyken */
+    "Mağazada deneyin": "Try them in store",
+    "Çanakkale ve Gelibolu": "Çanakkale and Gelibolu",
     "· Online satış": "· Online sales",
     "· %100 orijinal ve faturalı · Online satış": "· 100% authentic, with invoice · Online sales",
     "çok yakında": "coming soon",
