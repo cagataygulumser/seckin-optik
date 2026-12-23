@@ -2,6 +2,29 @@
 (function () {
   "use strict";
   var S = {
+    /* online satış kapalıyken */
+    "· Online satış": "· Online sales",
+    "· %100 orijinal ve faturalı · Online satış": "· 100% authentic, with invoice · Online sales",
+    "çok yakında": "coming soon",
+    "Çok yakında": "Coming soon",
+    "Online satış": "Online sales",
+    "Online satış çok yakında": "Online sales coming soon",
+    "Fiyat sorun": "Ask for a price",
+    "WhatsApp'tan fiyat sor": "Ask the price on WhatsApp",
+    "KDV dahil · Online satış çok yakında": "VAT included · Online sales coming soon",
+    "Stokta": "In stock",
+    "· Şimdilik WhatsApp'tan yazın": "· Message us on WhatsApp for now",
+    "Tüm ürünler distribütör güvencesiyle, orijinal kılıf ve temizleme beziyle, faturalı ve garantili olarak teslim edilir.": "Every item comes from authorised distributors with its original case, cleaning cloth, invoice and warranty.",
+    "Sitemizde ve pazar yerlerinde açılıyor. Şimdilik fiyatı WhatsApp'tan sorabilirsiniz.": "Opening on our site and on marketplaces. For now, ask us for the price on WhatsApp.",
+    "Online sipariş verebilir miyim?": "Can I order online?",
+    "Online satış çok yakında sitemizde ve pazar yerlerinde açılacak. Şimdilik fiyat ve stok bilgisini WhatsApp'tan sorabilir, modelleri mağazamızda deneyebilirsiniz.": "Online sales are opening soon on our site and on marketplaces. For now, ask for price and stock on WhatsApp, or try the models in our store.",
+    "Ürünü nasıl teslim alırım?": "How do I receive my item?",
+    "Mağazamızdan teslim alabilirsiniz. Diğer teslimat seçenekleri için WhatsApp'tan bize yazın.": "You can collect it from our store. For other delivery options, message us on WhatsApp.",
+    "Ray-Ban, Prada, Vogue ve Gigi Studios başta olmak üzere orijinal güneş gözlükleri. Optisyen danışmanlığıyla seçin, fiyatı WhatsApp'tan sorun.": "Authentic sunglasses from Ray-Ban, Prada, Vogue, Gigi Studios and more. Choose with an optician's advice; ask for the price on WhatsApp.",
+    "Ray-Ban ve Vogue başta olmak üzere 100'den fazla orijinal güneş gözlüğü. Optisyen danışmanlığıyla seçin, fiyatı WhatsApp'tan sorun.": "More than 100 authentic sunglasses, led by Ray-Ban and Vogue. Choose with an optician's advice; ask for the price on WhatsApp.",
+    "Ray-Ban, Prada, Miu Miu, Versace, Lacoste ve Vogue başta olmak üzere 200'den fazla orijinal güneş gözlüğü. Optisyen danışmanlığıyla seçin, fiyatı WhatsApp'tan sorun.": "More than 200 authentic sunglasses from Ray-Ban, Prada, Miu Miu, Versace, Lacoste, Vogue and more. Choose with an optician's advice; ask for the price on WhatsApp.",
+    "Ray-Ban, Prada, Lacoste, Calvin Klein ve Vogue başta olmak üzere 200'e yakın orijinal güneş gözlüğü. Optisyen danışmanlığıyla seçin, fiyatı WhatsApp'tan sorun.": "Nearly 200 authentic sunglasses from Ray-Ban, Prada, Lacoste, Calvin Klein, Vogue and more. Choose with an optician's advice; ask for the price on WhatsApp.",
+    "Ray-Ban, Prada, Lacoste, Calvin Klein ve Vogue başta olmak üzere orijinal güneş gözlükleri. Optisyen danışmanlığıyla seçin, fiyatı WhatsApp'tan sorun.": "Authentic sunglasses from Ray-Ban, Prada, Lacoste, Calvin Klein, Vogue and more. Choose with an optician's advice; ask for the price on WhatsApp.",
     /* üst bant, menü */
     "Tüm ürünler": "All products", "%100 orijinal ve faturalı": "100% authentic, with invoice", "· Aynı gün": "· Same-day", "ücretsiz kargo": "free shipping", "· PayTR ile güvenli ödeme": "· Secure payment with PayTR",
     "Kadın": "Women", "Erkek": "Men", "Unisex": "Unisex", "Çocuk": "Kids", "Mağaza": "Store", "Markalar": "Brands", "Ara": "Search", "Favorilerim": "My favourites", "Favoriler": "Favourites", "Sepetim": "My cart", "Sepet": "Cart", "Menü": "Menu", "Dil": "Language", "Kapat": "Close",

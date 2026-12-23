@@ -90,15 +90,15 @@ function paneliCiz(){
   var bos=!sepet.length, kazanc=eskiToplam()-araToplam();
   panel.innerHTML="<div class='sp-ust'><h3>Sepetim"+(bos?"":" <span>("+adet()+")</span>")+"</h3><button aria-label='Kapat' class='ikon-btn' data-islem='kapat' type='button'>"+IK.kapat+"</button></div>"+
     (bos?"<div class='sp-bos'>"+IK.canta+"<p><b>Sepetiniz boş</b></p><p>Koleksiyona göz atın, beğendiğiniz gözlüğü sepete ekleyin.</p><a class='btn btn-ana' data-islem='kapat' href='/#koleksiyon'>Alışverişe başla</a></div>":
-    "<div class='sp-kargo'>"+IK.kamyon+"<span><b>Ücretsiz kargo</b> · Aynı gün kargoya verilir</span></div>"+
+    (A.satisAktif?"<div class='sp-kargo'>"+IK.kamyon+"<span><b>Ücretsiz kargo</b> · Aynı gün kargoya verilir</span></div>":"<div class='sp-kargo'>"+IK.wa+"<span><b>Online satış çok yakında</b> · Şimdilik WhatsApp'tan yazın</span></div>")+
     "<ul class='sp-liste'>"+sepet.map(function(s){return satirHTML(s,false)}).join("")+"</ul>"+
     "<div class='sp-alt'>"+
       (kazanc>0?"<div class='sp-satir kazanc'><span>İndirim kazancınız</span><span>−"+tl(kazanc)+"</span></div>":"")+
-      "<div class='sp-satir'><span>Kargo</span><span class='yesil'>Ücretsiz</span></div>"+
+      (A.satisAktif?"<div class='sp-satir'><span>Kargo</span><span class='yesil'>Ücretsiz</span></div>":"")+
       "<div class='sp-satir toplam'><span>Toplam <small>KDV dahil</small></span><strong>"+tl(araToplam())+"</strong></div>"+
       "<a class='btn btn-ana btn-tam' href='"+ODEME_SAYFA+"'>Ödemeye geç</a>"+
       "<button class='btn btn-cizgi btn-tam' data-islem='kapat' type='button'>Alışverişe devam et</button>"+
-      "<p class='guvenli'>"+IK.kilit+"PayTR güvencesiyle 256-bit SSL ödeme</p>"+
+      (odemeAcik()?"<p class='guvenli'>"+IK.kilit+"PayTR güvencesiyle 256-bit SSL ödeme</p>":"")+
     "</div>");
 }
 
@@ -152,9 +152,9 @@ function ozetHTML(){
     "<ul class='sp-liste'>"+sepet.map(function(s){return satirHTML(s,true)}).join("")+"</ul>"+
     "<div class='sp-satir'><span>Ara toplam</span><span>"+tl(eskiToplam())+"</span></div>"+
     (kazanc>0?"<div class='sp-satir kazanc'><span>İndirim</span><span>−"+tl(kazanc)+"</span></div>":"")+
-    "<div class='sp-satir'><span>Kargo</span><span class='yesil'>Ücretsiz</span></div>"+
+    (A.satisAktif?"<div class='sp-satir'><span>Kargo</span><span class='yesil'>Ücretsiz</span></div>":"")+
     "<div class='sp-satir toplam'><span>Toplam <small>KDV dahil</small></span><strong>"+tl(araToplam())+"</strong></div>"+
-    "<ul class='od-guven'><li>"+IK.kilit+"256-bit SSL, PayTR güvenli ödeme</li><li>"+IK.kamyon+"Aynı gün ücretsiz kargo</li><li>"+IK.tik+"14 gün içinde koşulsuz iade</li></ul></aside>";
+    "<ul class='od-guven'>"+(odemeAcik()?"<li>"+IK.kilit+"256-bit SSL, PayTR güvenli ödeme</li>":"")+(A.satisAktif?"<li>"+IK.kamyon+"Aynı gün ücretsiz kargo</li>":"")+"<li>"+IK.tik+"14 gün içinde koşulsuz iade</li></ul></aside>";
 }
 function alan(ad,etiket,tip,deger,ek){
   ek=ek||{};
@@ -298,7 +298,7 @@ function siparisMetni(k){
   sat.push("Sipariş no: "+k.no);
   sat.push("");
   k.sepet.forEach(function(s){sat.push("• "+(s.marka+" "+(s.model||s.baslik)).trim()+" × "+s.adet+" = "+tl(s.fiyat*s.adet))});
-  sat.push("Toplam: "+tl(k.toplam)+(m.teslimat==="magaza"?"":" (kargo ücretsiz)"));
+  sat.push("Toplam: "+tl(k.toplam)+(m.teslimat==="magaza"||!A.satisAktif?"":" (kargo ücretsiz)"));
   sat.push("");
   sat.push("Ad soyad: "+m.ad); sat.push("Telefon: "+m.telefon); sat.push("E-posta: "+m.eposta);
   sat.push(m.teslimat==="magaza"?"Teslimat: Mağazadan teslim alacağım":"Adres: "+m.adres+", "+m.ilce+" / "+m.il);

@@ -17,6 +17,24 @@ var AYAR = {
 try{if(window.SO_AYAR)for(var _k in window.SO_AYAR)AYAR[_k]=window.SO_AYAR[_k]}catch(e){}
 /* --------------------------------------------------- */
 var B = document.body;
+/* Online satış kapalıyken kargo vaadi gösterilmez. Temadaki ve sayfalardaki sabit yazılar burada düzeltilir;
+   satisAktif:true olunca bu bölüm çalışmaz, özgün yazılar geri gelir. */
+function satisKapaliYazilari(){
+  if(AYAR.satisAktif)return;
+  function hepsi(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
+  function degis(el,a,b){if(el.innerHTML.search(a)>-1)el.innerHTML=el.innerHTML.replace(a,b)}
+  hepsi(".duyuru",function(e){degis(e,/Aynı gün\s*<b>\s*ücretsiz kargo\s*<\/b>/,"Online satış <b>çok yakında</b>")});
+  hepsi("p.alt",function(e){degis(e,/seçin, aynı gün kargoda\./,"seçin, fiyatı WhatsApp'tan sorun.")});
+  hepsi(".hero-rakam div",function(e){if(/Ücretsiz kargo/.test(e.textContent))e.innerHTML="<b>WhatsApp</b><span>Fiyat sorun</span>"});
+  hepsi("li>span",function(e){if(/^\s*Aynı gün kargo/.test(e.textContent))e.innerHTML="<a href='"+waLink("Merhaba, bir güneş gözlüğünün fiyatını öğrenmek istiyorum.")+"' rel='noopener' target='_blank'>WhatsApp'tan fiyat sor</a><small>Online satış çok yakında</small>"});
+  hepsi(".neden-kart p",function(e){degis(e,/faturalı ve garantili olarak gönderilir/,"faturalı ve garantili olarak teslim edilir")});
+  hepsi(".so-kart",function(e){if(/Siparişiniz aynı gün kargoya verilir/.test(e.textContent))e.innerHTML="<span class='so-rakam'>Çok yakında</span><h3>Online satış</h3><p>Sitemizde ve pazar yerlerinde açılıyor. Şimdilik fiyatı WhatsApp'tan sorabilirsiniz.</p>"});
+  hepsi("details",function(e){
+    var b=e.querySelector("summary"),p=e.querySelector("p");if(!b||!p)return;
+    if(/^Kargo ücretli mi/.test(b.textContent)){b.textContent="Online sipariş verebilir miyim?";p.textContent="Online satış çok yakında sitemizde ve pazar yerlerinde açılacak. Şimdilik fiyat ve stok bilgisini WhatsApp'tan sorabilir, modelleri mağazamızda deneyebilirsiniz."}
+    else if(/^Siparişim ne zaman kargoya/.test(b.textContent)){b.textContent="Ürünü nasıl teslim alırım?";p.textContent="Mağazamızdan teslim alabilirsiniz. Diğer teslimat seçenekleri için WhatsApp'tan bize yazın."}
+  });
+}
 var KAT = {kadin:"Kadın",erkek:"Erkek",unisex:"Unisex",cocuk:"Çocuk",optik:"Optik",indirim:"İndirimli",tumu:"Tümü"};
 var ETIKET_KAT = {"kadın":"kadin","kadin":"kadin","erkek":"erkek","unisex":"unisex","çocuk":"cocuk","cocuk":"cocuk","optik":"optik","indirim":"indirim","indirimli":"indirim"};
 function $(s,c){return (c||document).querySelector(s)}
@@ -28,6 +46,8 @@ document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='
 function kucult(src,n){if(!src)return src;var km=/^(.*\/seckin-optik(?:@[^\/]+)?\/img\/urunler\/)([^\/?]+)\.(?:jpg|png)$/.exec(src);if(km&&n&&n<=600)return km[1]+"k/"+km[2]+".webp";if(/blogger\.googleusercontent|bp\.blogspot/.test(src)){return src.replace(/\/s\d+(-[a-z]+)?\//,"/s"+n+"/").replace(/=s\d+(-[a-z]+)?$/,"=s"+n).replace(/\/w\d+-h\d+(-[a-z]+)?\//,"/s"+n+"/")}return src}
 function norm(s){return String(s||"").toLocaleLowerCase("tr-TR").replace(/ı/g,"i").replace(/[ğ]/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g,"")}
 function waLink(metin){return "https://wa.me/"+AYAR.whatsapp+"?text="+encodeURIComponent(metin)}
+function satisYaziDene(){try{satisKapaliYazilari()}catch(e){}}
+satisYaziDene();document.addEventListener("DOMContentLoaded",satisYaziDene);window.addEventListener("load",satisYaziDene);
 
 /* WhatsApp bağlantıları */
 var genelWa = waLink("Merhaba Seçkin Optik, bilgi almak istiyorum.");
@@ -314,16 +334,16 @@ function urunSayfa(){
         "<p class='eyebrow'>"+esc(u.marka)+(u.tur==="optik"?" · Optik çerçeve":" · Güneş gözlüğü")+"</p>"+
         "<h1>"+esc(u.baslik)+"</h1>"+
         "<p class='urun-kod'>"+esc(u.model)+(u.barkod?" · Barkod "+esc(u.barkod):"")+"</p>"+
-        "<div class='urun-fiyat'><strong>"+tl(u.fiyat)+"</strong>"+(isFinite(u.eski)?"<del>"+tl(u.eski)+"</del><span class='ind'>%"+y+"</span>":"")+"<small>KDV dahil · Kartınıza göre taksit seçenekleri ödeme sayfasında</small></div>"+
-        "<div class='stok"+(var_?"":" yok")+"'>"+(var_?"Stokta · Aynı gün kargoda":"Şu an stokta yok")+"</div>"+
+        "<div class='urun-fiyat'><strong>"+tl(u.fiyat)+"</strong>"+(isFinite(u.eski)?"<del>"+tl(u.eski)+"</del><span class='ind'>%"+y+"</span>":"")+"<small>"+(AYAR.satisAktif?"KDV dahil · Kartınıza göre taksit seçenekleri ödeme sayfasında":"KDV dahil · Online satış çok yakında")+"</small></div>"+
+        "<div class='stok"+(var_?"":" yok")+"'>"+(var_?(AYAR.satisAktif?"Stokta · Aynı gün kargoda":"Stokta"):"Şu an stokta yok")+"</div>"+
         (u.tur==="optik"?"<div class='not'><b>Numaralı cam mı istiyorsunuz?</b> Çerçeveyi satın aldıktan sonra reçetenizi WhatsApp'tan gönderin; cam seçeneklerini ve fiyatını optisyenimiz size iletsin.</div>":"")+
         "<div class='urun-btnler'>"+
-          "<button class='btn btn-ana' id='satin-al' type='button'>"+(var_?"Sepete ekle":"Gelince haber ver")+"</button>"+(var_?"<button class='btn btn-koyu' id='hemen-al' type='button'>Hemen satın al</button>":"")+
+          "<button class='btn btn-ana' id='satin-al' type='button'>"+(var_?"Sepete ekle":"Gelince haber ver")+"</button>"+(!var_?"":AYAR.satisAktif?"<button class='btn btn-koyu' id='hemen-al' type='button'>Hemen satın al</button>":"<a class='btn btn-koyu' href='"+waLink("Merhaba, "+(u.marka+" "+u.model).trim()+" fiyatını öğrenmek istiyorum. "+u.url)+"' id='fiyat-sor' rel='noopener' target='_blank'>WhatsApp'tan fiyat sor</a>")+
           "<a class='btn btn-cizgi' href='"+waLink("Merhaba, "+(u.marka+" "+u.model).trim()+" hakkında bilgi almak istiyorum. "+u.url)+"' rel='noopener' target='_blank'>Optisyene sor (WhatsApp)</a>"+
         "</div>"+
         "<ul class='vaatler'>"+
           "<li><svg fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'><path d='M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z'/><path d='M8.5 12l2.5 2.5 4.5-5'/></svg>%100 orijinal, faturalı</li>"+
-          "<li><svg fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'><path d='M3 7h11v9H3zM14 10h4l3 3v3h-7z'/><circle cx='7' cy='17.5' r='1.8'/><circle cx='17' cy='17.5' r='1.8'/></svg>Aynı gün ücretsiz kargo</li>"+
+          "<li><svg fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'><path d='M3 7h11v9H3zM14 10h4l3 3v3h-7z'/><circle cx='7' cy='17.5' r='1.8'/><circle cx='17' cy='17.5' r='1.8'/></svg>"+(AYAR.satisAktif?"Aynı gün ücretsiz kargo":"Online satış çok yakında")+"</li>"+
           "<li><svg fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'><path d='M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4'/></svg>14 gün içinde iade</li>"+
           "<li><svg fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'><rect height='14' rx='2' width='20' x='2' y='5'/><path d='M2 10h20'/></svg>"+esc(u.garanti||"2 yıl")+" garanti</li>"+
         "</ul>"+
@@ -332,7 +352,7 @@ function urunSayfa(){
           satir("Cam",u.cam)+satir("Cam rengi",u.camRenk)+satir("Polarize",u.polarize)+satir("Filtre",u.filtre)+satir("Kutu içeriği",u.kutu||"Orijinal kılıf + temizleme bezi")+
         "</tbody></table>"+
         (olcu.length>=2?"<div class='olcu-sema'><div><b>"+esc(olcu[0])+"</b><span>Ekartman (mm)</span></div><div><b>"+esc(olcu[1])+"</b><span>Köprü (mm)</span></div>"+(olcu[2]?"<div><b>"+esc(olcu[2])+"</b><span>Sap (mm)</span></div>":"")+"</div>":"")+
-        (u.aciklama?"<div class='aciklama'>"+u.aciklama+"</div>":"")+
+        (u.aciklama?"<div class='aciklama'>"+(AYAR.satisAktif?u.aciklama:u.aciklama.replace(/birlikte gönderilir/g,"birlikte teslim edilir"))+"</div>":"")+
       "</div>"+
     "</div>"+
     "<section class='bolum gizli' id='benzer-bolum' style='padding-top:16px'><div class='bolum-bas'><div><p class='eyebrow'>Bunlara da bakın</p><h2>Benzer modeller</h2></div></div><div class='urunler' id='benzer'></div></section>";
@@ -356,7 +376,7 @@ function urunSayfa(){
   document.title=(u.marka?u.marka+" ":"")+(u.model||u.baslik)+" | "+tl(u.fiyat)+" | Seçkin Optik";
   var ld={"@context":"https://schema.org","@type":"Product",name:u.baslik,image:u.resimler,brand:{"@type":"Brand",name:u.marka},sku:u.model,gtin13:u.barkod||undefined,
     offers:{"@type":"Offer",priceCurrency:"TRY",price:isFinite(u.fiyat)?u.fiyat.toFixed(2):undefined,availability:var_?"https://schema.org/InStock":"https://schema.org/OutOfStock",url:u.url,
-      seller:{"@type":"Organization",name:"Seçkin Optik"},shippingDetails:{"@type":"OfferShippingDetails",shippingRate:{"@type":"MonetaryAmount",value:"0",currency:"TRY"},shippingDestination:{"@type":"DefinedRegion",addressCountry:"TR"}}}};
+      seller:{"@type":"Organization",name:"Seçkin Optik"},shippingDetails:AYAR.satisAktif?{"@type":"OfferShippingDetails",shippingRate:{"@type":"MonetaryAmount",value:"0",currency:"TRY"},shippingDestination:{"@type":"DefinedRegion",addressCountry:"TR"}}:undefined}};
   var s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify(ld);document.head.appendChild(s);
   window.SO_URUN=u;try{document.dispatchEvent(new CustomEvent("so:urun"))}catch(e){}
   return u;
@@ -377,7 +397,7 @@ window.SO={AYAR:AYAR,feedGetir:feedGetir,cozumle:cozumle,tl:tl,esc:esc,waLink:wa
 /* ---------- BAŞLAT ---------- */
 var tekil=B.classList.contains("v-tekil");
 function yolEsle(u){try{return new URL(u,location.href).pathname}catch(e){return u}}
-function sayfaYaz(baslik,html,etk){var kap=$(".sadece-tekil");if(!kap)return;kap.insertAdjacentHTML("afterbegin","<article class='yazi' id='so-yazi'><nav class='yol' id='so-yol'><a href='/'>Ana sayfa</a><span>/</span><span>"+esc(baslik)+"</span></nav><h1 id='so-baslik'>"+esc(baslik)+"</h1><div class='yazi-govde' id='so-govde'>"+html+"</div><div hidden='hidden' id='so-etiketler'>"+(etk||[]).map(function(e){return "<span>"+esc(e)+"</span>"}).join("")+"</div></article>")}
+function sayfaYaz(baslik,html,etk){var kap=$(".sadece-tekil");if(!kap)return;kap.insertAdjacentHTML("afterbegin","<article class='yazi' id='so-yazi'><nav class='yol' id='so-yol'><a href='/'>Ana sayfa</a><span>/</span><span>"+esc(baslik)+"</span></nav><h1 id='so-baslik'>"+esc(baslik)+"</h1><div class='yazi-govde' id='so-govde'>"+html+"</div><div hidden='hidden' id='so-etiketler'>"+(etk||[]).map(function(e){return "<span>"+esc(e)+"</span>"}).join("")+"</div></article>");satisYaziDene()}
 function _sayfaOlay(){try{document.dispatchEvent(new CustomEvent("so:sayfa"))}catch(e){}}
 function hataYaz(){var si=$("#sonuc-bilgi");if(si)si.textContent="Ürünler yüklenemedi. Sayfayı yenileyin."}
 function basla(){Promise.race([FIYAT_P,new Promise(function(r){setTimeout(r,2500)})]).then(basla0)}

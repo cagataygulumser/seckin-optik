@@ -94,8 +94,8 @@ def main():
             if k == "_ek":
                 for u in v: x.append(f"<g:additional_image_link>{html.escape(u)}</g:additional_image_link>")
                 continue
-            x.append(f"<{k}>{html.escape(str(v))}</{k}>")
-        x.append("<g:shipping><g:country>TR</g:country><g:service>Standart</g:service><g:price>0.00 TRY</g:price></g:shipping>")
+            x.append(f"<{k}>{html.escape(str(v).replace('birlikte gönderilir', 'birlikte teslim edilir'))}</{k}>")
+        # Online satış kapalıyken kargo bilgisi yazılmaz. Satış açılınca g:shipping satırını geri ekleyin.
         x.append("</item>")
     x.append("</channel></rss>")
     os.makedirs(os.path.join(DEPO, "feed"), exist_ok=True)
